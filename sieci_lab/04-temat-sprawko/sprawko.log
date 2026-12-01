@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.9)  26 NOV 2026 17:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.9)  29 NOV 2026 20:19
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -310,38 +310,68 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \float@box=\box56
 \@float@everytoks=\toks27
 \@floatcapt=\box57
-)
-Package hyperref Info: Option `colorlinks' set `true' on input line 25.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 50.
- (/usr/share/texmf-dist/tex/latex/lm/t1lmr.fd
+) (/usr/share/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count309
+\lst@gtempboxa=\box58
+\lst@token=\toks28
+\lst@length=\count310
+\lst@currlwidth=\dimen185
+\lst@column=\count311
+\lst@pos=\count312
+\lst@lostspace=\dimen186
+\lst@width=\dimen187
+\lst@newlines=\count313
+\lst@lineno=\count314
+\lst@maxwidth=\dimen188
+ (/usr/share/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (/usr/share/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count315
+\lst@skipnumbers=\count316
+\lst@framebox=\box59
+) (/usr/share/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+Package hyperref Info: Option `colorlinks' set `true' on input line 26.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 70.
+(/usr/share/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count309
+\l__color_backend_stack_int=\count317
 ) (./sprawko.aux
 Package babel Info: 'polish' activates 'polish' shorthands.
 (babel)             Reported on input line 8.
 )
 \openout1 = `sprawko.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 50.
-LaTeX Font Info:    ... okay on input line 50.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -379,95 +409,96 @@ LaTeX Font Info:    ... okay on input line 50.
 
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count310
-\scratchdimen=\dimen185
-\scratchbox=\box58
-\nofMPsegments=\count311
-\nofMParguments=\count312
-\everyMPshowfont=\toks28
-\MPscratchCnt=\count313
-\MPscratchDim=\dimen186
-\MPnumerator=\count314
-\makeMPintoPDFobject=\count315
-\everyMPtoPDFconversion=\toks29
+\scratchcounter=\count318
+\scratchdimen=\dimen189
+\scratchbox=\box60
+\nofMPsegments=\count319
+\nofMParguments=\count320
+\everyMPshowfont=\toks29
+\MPscratchCnt=\count321
+\MPscratchDim=\dimen190
+\MPnumerator=\count322
+\makeMPintoPDFobject=\count323
+\everyMPtoPDFconversion=\toks30
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring ON on input line 50.
+Package hyperref Info: Link coloring ON on input line 70.
  (./sprawko.out) (./sprawko.out)
 \@outlinefile=\write3
 \openout3 = `sprawko.out'.
 
+\c@lstlisting=\count324
  (/usr/share/texmf-dist/tex/latex/lm/ot1lmr.fd) (/usr/share/texmf-dist/tex/latex/lm/omllmm.fd) (/usr/share/texmf-dist/tex/latex/lm/omslmsy.fd) (/usr/share/texmf-dist/tex/latex/lm/omxlmex.fd) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 86.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 100.
  (/usr/share/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 107.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 121.
  (/usr/share/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 107.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 121.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.133   \item W
+l.147   \item W
                ykryli艣my aktywne hosty w poszczeg贸lnych zakresach bez bada... [1{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 148.
+(Font)              <10> on input line 162.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 148.
+(Font)              <7> on input line 162.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 148.
+(Font)              <5> on input line 162.
  [2{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.200 
+l.214 
       ] [3
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.285 
+l.299 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.285 
+l.299 
       ] [4
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.335 
+l.349 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.335 
+l.349 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.335 
+l.349 
       ]
-Underfull \hbox (badness 3895) in paragraph at lines 362--362
+Underfull \hbox (badness 3895) in paragraph at lines 376--376
 []|\T1/lmr/m/n/10 135/msrpc, 139/netbios-ssn, 445/microsoft-ds, 1947/http (HASP LM 17.00),
  []
 
 
-Underfull \hbox (badness 3623) in paragraph at lines 362--362
+Underfull \hbox (badness 3623) in paragraph at lines 376--376
 []|\T1/lmr/m/n/10 135/msrpc, 139/netbios-ssn, 445/microsoft-ds, 3389/ms-wbt-server, 5666/tcpw-
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 362--362
+Underfull \hbox (badness 1127) in paragraph at lines 376--376
 \T1/lmr/m/n/10 rap-ped, 9102/jet-di-rect, 27000/fle-xlm, 49152/msrpc, 49153/msrpc, 49156/msrpc,
  []
 
@@ -475,84 +506,125 @@ Underfull \hbox (badness 1127) in paragraph at lines 362--362
 pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.404 
+l.418 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.404 
+l.418 
       ] [6
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.477 \section
+l.491 \section
               {Opracowanie i interpretacja wynik贸w}
 pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.477 \section
+l.491 \section
               {Opracowanie i interpretacja wynik贸w}
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.477 \section
+l.491 \section
               {Opracowanie i interpretacja wynik贸w}
 pdfTeX warning (ext4): destination with the same identifier (name{table.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.477 \section
+l.491 \section
               {Opracowanie i interpretacja wynik贸w}] [7]
-<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png, id=137, 1927.2pt x 1084.05pt>
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 557.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 558.
+ (./dane_bedkowski/c_sL.txt [8
+
+] [9]) (./dane_bedkowski/c_sn.txt [10] [11] [12]) (./dane_bedkowski/lista_skan_sS.txt) (./dane_bedkowski/skan_listy_8el.txt [13]) (./dane_bedkowski/c_112-116/c_112sL.txt [14] [15] [16]) (./dane_bedkowski/c_112-116/c_112sn.txt) (./dane_bedkowski/c_112-116/c_113sL.txt [17] [18] [19]) (./dane_bedkowski/c_112-116/c_113sn.txt) (./dane_bedkowski/c_112-116/c_114sL.txt [20] [21]) (./dane_bedkowski/c_112-116/c_114sn.txt [22]) (./dane_bedkowski/c_112-116/c_115sL.txt [23] [24] [25]) (./dane_bedkowski/c_112-116/c_115sn.txt) (./dane_bedkowski/c_112-116/c_116sL.txt [26] [27] [28]) (./dane_bedkowski/c_112-116/c_116sn.txt) (./dane_bedkowski/c_O/c_wyn1.txt) (./dane_bedkowski/c_O/c_wyn2.txt [29]) (./dane_bedkowski/c_O/c_wyn3.txt) (./dane_bedkowski/c_O/c_wyn4.txt) (./dane_bedkowski/c_O/c_wyn5.txt) [30] (./dane_bedkowski/c_O/c_wyn6.txt) (./dane_bedkowski/c_O/c_wyn7.txt) (./dane_bedkowski/c_O/c_wyn8.txt) (./dane_danylo/A165.txt [31]) (./dane_danylo/A250.txt [32] [33]) (./dane_danylo/sL.txt [34] [35]) (./dane_danylo/sn.txt [36] [37]) (./dane_danylo/sV150.txt) (./dane_danylo/sV165.txt) (./dane_danylo/sV196.txt [38]) (./dane_danylo/sV199.txt) (./dane_danylo/sV247.txt) (./dane_danylo/sV249.txt) (./dane_danylo/sV250.txt) (./dane_danylo/sV253.txt [39]) [40]
+<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png, id=3430, 1927.2pt x 1084.05pt>
 File: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png Graphic file (type png)
 <use dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png>
-Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png  used on input line 545.
+Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png  used on input line 609.
 (pdftex.def)             Requested size: 460.71425pt x 259.15176pt.
-<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png, id=139, 1927.2pt x 1084.05pt>
+<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png, id=3432, 1927.2pt x 1084.05pt>
 File: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png Graphic file (type png)
 <use dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png>
-Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png  used on input line 555.
+Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png  used on input line 619.
 (pdftex.def)             Requested size: 460.71425pt x 259.15176pt.
-<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png, id=140, 1927.2pt x 1084.05pt>
+<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png, id=3433, 1927.2pt x 1084.05pt>
 File: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png Graphic file (type png)
 <use dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png>
-Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png  used on input line 565.
+Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png  used on input line 629.
 (pdftex.def)             Requested size: 460.71425pt x 259.15176pt.
- [8
+ [41
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.571 \end{figure}
+l.635 \end{figure}
                    <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-02.png>]
-<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png, id=149, 1927.2pt x 1084.05pt>
+<dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png, id=3441, 1927.2pt x 1084.05pt>
 File: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png Graphic file (type png)
 <use dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png>
-Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png  used on input line 575.
+Package pdftex.def Info: dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png  used on input line 639.
 (pdftex.def)             Requested size: 460.71425pt x 259.15176pt.
 
-Underfull \hbox (badness 1270) in paragraph at lines 581--581
+Underfull \hbox (badness 1270) in paragraph at lines 645--645
 \T1/lmtt/m/n/10.95 149.156.116.12\T1/lmr/m/n/10.95 : otwarte porty 21/tcp (FTP) i 80/tcp (HTTP). Na-st-nie wi-doczne jest
  []
 
-[9
+[42
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.583 
+l.647 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.583 
-       <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png> <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png>] [10
+l.647 
+       <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-19.png> <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-30.png>] [43
 pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.584 \clearpage
-                 <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png>] [11
+l.648 \clearpage
+                 <./dane_bedkowski/zdjecia_ss/Zrzut ekranu z 2026-11-25 12-43-39.png>]
+<zdj_4/04-instrukcja-wyniki-odreczne.jpg, id=3457, 2287.54625pt x 3212.0pt>
+File: zdj_4/04-instrukcja-wyniki-odreczne.jpg Graphic file (type jpg)
+<use zdj_4/04-instrukcja-wyniki-odreczne.jpg>
+Package pdftex.def Info: zdj_4/04-instrukcja-wyniki-odreczne.jpg  used on input line 654.
+(pdftex.def)             Requested size: 369.12143pt x 518.2925pt.
+ [44
 
-] (./sprawko.aux)
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.658 \clearpage
+                 <./zdj_4/04-instrukcja-wyniki-odreczne.jpg>]
+<zdj_4/02-notatki-cidr-tcp-udp-porty.jpg, id=3464, 2375.87625pt x 3212.0pt>
+File: zdj_4/02-notatki-cidr-tcp-udp-porty.jpg Graphic file (type jpg)
+<use zdj_4/02-notatki-cidr-tcp-udp-porty.jpg>
+Package pdftex.def Info: zdj_4/02-notatki-cidr-tcp-udp-porty.jpg  used on input line 662.
+(pdftex.def)             Requested size: 383.37448pt x 518.2925pt.
+ [45
+
+ <./zdj_4/02-notatki-cidr-tcp-udp-porty.jpg>]
+<zdj_4/03-notatki-skanowanie-nmap.jpg, id=3469, 2387.92125pt x 3212.0pt>
+File: zdj_4/03-notatki-skanowanie-nmap.jpg Graphic file (type jpg)
+<use zdj_4/03-notatki-skanowanie-nmap.jpg>
+Package pdftex.def Info: zdj_4/03-notatki-skanowanie-nmap.jpg  used on input line 669.
+(pdftex.def)             Requested size: 385.31807pt x 518.2925pt.
+ [46
+
+ <./zdj_4/03-notatki-skanowanie-nmap.jpg>]
+<zdj_4/01-strona-tytulowa-podpisy.jpg, id=3474, 2273.49374pt x 3212.0pt>
+File: zdj_4/01-strona-tytulowa-podpisy.jpg Graphic file (type jpg)
+<use zdj_4/01-strona-tytulowa-podpisy.jpg>
+Package pdftex.def Info: zdj_4/01-strona-tytulowa-podpisy.jpg  used on input line 676.
+(pdftex.def)             Requested size: 366.85391pt x 518.2925pt.
+ [47
+
+ <./zdj_4/01-strona-tytulowa-podpisy.jpg>] (./sprawko.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -561,18 +633,18 @@ Package rerunfilecheck Info: File `sprawko.out' has not changed.
 (rerunfilecheck)             Checksum: 9A0FB1A52F40736D4E0FEBDC9676B796;2705.
  ) 
 Here is how much of TeX's memory you used:
- 12127 strings out of 469480
- 191550 string characters out of 5470003
- 634205 words of memory out of 5000000
- 40550 multiletter control sequences out of 15000+600000
- 696729 words of font info for 80 fonts, out of 8000000 for 9000
+ 17129 strings out of 469480
+ 266758 string characters out of 5470003
+ 1867072 words of memory out of 5000000
+ 42274 multiletter control sequences out of 15000+600000
+ 694343 words of font info for 81 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
- 75i,13n,83p,619b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,83p,619b,2027s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmtt8.pfb>
-Output written on sprawko.pdf (12 pages, 1227977 bytes).
+Output written on sprawko.pdf (48 pages, 4172020 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 190 compressed objects within 2 object streams
- 61 named destinations out of 1000 (max. 500000)
- 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 4188 PDF objects out of 4296 (max. 8388607)
+ 4062 compressed objects within 41 object streams
+ 3221 named destinations out of 3580 (max. 500000)
+ 161 words of extra memory for PDF output out of 10000 (max. 10000000)
 
