@@ -14,6 +14,7 @@
 \usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{float}
+\usepackage{listings}
 
 \hypersetup{
   colorlinks=true,
@@ -28,6 +29,22 @@
 \definecolor{pale}{HTML}{EAF0F6}
 \definecolor{barblue}{HTML}{3973AC}
 \definecolor{muted}{HTML}{555555}
+\lstset{
+  basicstyle=\ttfamily\tiny,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  framerule=0.2pt,
+  rulecolor=\color{muted},
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=3pt,
+  belowskip=5pt,
+  captionpos=t
+}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -46,6 +63,9 @@
 \newcommand{\osbar}[3]{%
   #1 & \rule{#2cm}{0.85ex} & #3\\
 }
+\newcommand{\wynikpliku}[1]{%
+  \lstinputlisting[caption={\detokenize{#1}}]{#1}%
+}
 
 \begin{document}
 
@@ -54,28 +74,22 @@
 \vspace*{0.8cm}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|X|X|}
 \hline
-\textit{Grupa lab.} & \textit{Data wykonania} & \textit{Data odbioru}\\[1.2cm]
+\textit{Grupa 6} & \textit{25.11.2026} & \textit{02.11.2026}\\[1.2cm]
 \hline
-\multicolumn{3}{|l|}{\textit{Temat ćwiczenia: Podstawy TCP/IP, adresowania IP i skanowania sieci za pomocą Nmap}}\\[1.2cm]
+\multicolumn{3}{|l|}{\textit{04. NMAP}}\\[1.2cm]
 \hline
-\multicolumn{2}{|p{0.62\textwidth}|}{\textit{Imiona i nazwiska:} \vspace{0.7cm}} &
-\textit{Ocena i uwagi} \vspace{0.7cm}\\
+\multicolumn{2}{|p{0.62\textwidth}|}{\textit{Filip Bedkowski, Danylo Drygo} \vspace{0.7cm}} &
+\textit{} \vspace{0.7cm}\\
 \hline
 \end{tabularx}
 
 \vspace{1.6cm}
 \begin{center}
-{\Large\bfseries\color{navy} SPRAWOZDANIE Z ĆWICZENIA LABORATORYJNEGO}\\[0.5cm]
-{\huge\bfseries Podstawy TCP/IP i skanowanie sieci za pomocą Nmap}\\[0.6cm]
+{\Large\bfseries\color{navy} SPRAWOZDANIE}\\[0.5cm]
 {\large Część praktyczna}
 \end{center}
 
 \vfill
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-\textbf{Data wykonania pomiarów:} & 25 listopada 2026 r.\\
-\textbf{System i narzędzie:} & Ubuntu/Linux, Nmap 7.94SVN\\
-\textbf{Zakres opracowania:} & rozpoznawanie hostów, mapowanie DNS, skanowanie TCP SYN, rozpoznawanie usług i systemów operacyjnych\\
-\end{tabularx}
 \vspace{1.0cm}
 \end{titlepage}
 
@@ -122,7 +136,7 @@ w sobie nie potwierdza jej rodzaju ani wersji.
 
 \section{Stanowisko i przebieg}
 \subsection{Sprzęt i oprogramowanie}
-Ćwiczenie wykonaliśmy na komputerze pracującym pod kontrolą systemu Linux
+Ćwiczenie wykonaliśmy na komputerze z systemem Linux
 (Ubuntu). Do pomiarów wykorzystaliśmy Nmap w wersji 7.94SVN. Wyniki zapisywaliśmy
 w plikach tekstowych; część przebiegu udokumentowaliśmy zrzutami ekranu terminala.
 
@@ -527,13 +541,63 @@ statystykę.
         obraz hosta, ale wyniki Nmapa pozostają estymacją. W szczególności
         niejednoznacznych dopasowań OS nie należy przedstawiać jako pewnych.
   \item Wnioski o popularności usług odnoszą się do małej, wybranej próbki.
-        Nie przenosimy ich na całą podsieć. W następnym uzupełnieniu raportu
-        dołączymy skany podpisanych notatek z zajęć oraz, jeśli będą dostępne,
-        brakujące wyniki i dane konfiguracyjne.
+        Nie przenosimy ich na całą podsieć. Pełne wyniki z plików tekstowych
+        oraz skany podpisanych notatek dołączyliśmy w załącznikach. W materiale
+        źródłowym nadal brakuje wyników UDP, zapisu \texttt{p0f} i parametrów
+        konfiguracji interfejsu; tych pomiarów nie zastępujemy przypuszczeniami.
 \end{enumerate}
 
 \clearpage
-\section*{Załącznik A. Zrzuty ekranu z ćwiczenia}
+\section*{Załącznik A. Pełne wyniki z plików tekstowych}
+Dołączamy pełną treść wszystkich 34 plików tekstowych otrzymanych z pomiarów.
+Każdy blok jest podpisany ścieżką i nazwą źródłowego pliku. Zastosowaliśmy
+zwarty krój monospace i automatyczne łamanie długich wierszy; zachowaliśmy
+treść raportów, w tym komunikaty Nmapa oraz listę adresów.
+
+\subsection*{Wyniki z katalogu \texttt{dane\_bedkowski/}}
+\wynikpliku{dane_bedkowski/c_sL.txt}
+\wynikpliku{dane_bedkowski/c_sn.txt}
+\wynikpliku{dane_bedkowski/lista_skan_sS.txt}
+\wynikpliku{dane_bedkowski/skan_listy_8el.txt}
+
+\subsection*{Wyniki z katalogu \texttt{dane\_bedkowski/c\_112-116/}}
+\wynikpliku{dane_bedkowski/c_112-116/c_112sL.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_112sn.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_113sL.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_113sn.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_114sL.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_114sn.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_115sL.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_115sn.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_116sL.txt}
+\wynikpliku{dane_bedkowski/c_112-116/c_116sn.txt}
+
+\subsection*{Wyniki z katalogu \texttt{dane\_bedkowski/c\_O/}}
+\wynikpliku{dane_bedkowski/c_O/c_wyn1.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn2.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn3.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn4.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn5.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn6.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn7.txt}
+\wynikpliku{dane_bedkowski/c_O/c_wyn8.txt}
+
+\subsection*{Wyniki z katalogu \texttt{dane\_danylo/}}
+\wynikpliku{dane_danylo/A165.txt}
+\wynikpliku{dane_danylo/A250.txt}
+\wynikpliku{dane_danylo/sL.txt}
+\wynikpliku{dane_danylo/sn.txt}
+\wynikpliku{dane_danylo/sV150.txt}
+\wynikpliku{dane_danylo/sV165.txt}
+\wynikpliku{dane_danylo/sV196.txt}
+\wynikpliku{dane_danylo/sV199.txt}
+\wynikpliku{dane_danylo/sV247.txt}
+\wynikpliku{dane_danylo/sV249.txt}
+\wynikpliku{dane_danylo/sV250.txt}
+\wynikpliku{dane_danylo/sV253.txt}
+
+\clearpage
+\section*{Załącznik B. Zrzuty ekranu z ćwiczenia}
 Poniższe zrzuty dokumentują kolejne etapy pracy z Nmapem. Zestawiliśmy je
 z odpowiednimi plikami tekstowymi: obrazy pokazują polecenia i fragmenty
 interaktywnego wyniku, natomiast kompletne liczby hostów i portów w tabelach
@@ -582,19 +646,34 @@ w tabeli opracowanej z \texttt{skan\_listy\_8el.txt}.}
 \end{figure}
 
 \clearpage
-\section*{Załącznik B. Podpisane notatki z zajęć}
-\begin{center}
-\vspace*{3cm}
-\fcolorbox{navy}{pale}{%
-  \parbox{0.82\textwidth}{%
-    \centering
-    \vspace{1.2cm}
-    \textbf{\Large Miejsce na skany podpisanych notatek}\\[0.6cm]
-    Skany zostaną dołączone na ostatniej stronie po ich otrzymaniu.\\
-    Na tym etapie załącznik jest celowo pozostawiony jako miejsce do uzupełnienia.
-    \vspace{1.2cm}
-  }%
-}
-\end{center}
+\section*{Załącznik C. Podpisane notatki z zajęć}
+Dołączamy komplet wstępu teoretycznego.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.72\textheight,keepaspectratio]
+{\detokenize{zdj_4/04-instrukcja-wyniki-odreczne.jpg}}
+\caption{*przenieśliśmy zdjęcie pierwszej strony na sam koniec}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.94\textwidth,height=0.72\textheight,keepaspectratio]
+      {\detokenize{zdj_4/02-notatki-cidr-tcp-udp-porty.jpg}}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.94\textwidth,height=0.72\textheight,keepaspectratio]
+      {\detokenize{zdj_4/03-notatki-skanowanie-nmap.jpg}}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.94\textwidth,height=0.72\textheight,keepaspectratio]
+      {\detokenize{zdj_4/01-strona-tytulowa-podpisy.jpg}}
+\end{figure}
 
 \end{document}
