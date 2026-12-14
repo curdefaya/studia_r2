@@ -1,0 +1,334 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{float}
+\usepackage{caption}
+
+\geometry{margin=2.3cm}
+\pgfplotsset{compat=1.18}
+\newcommand{\si}[1]{\ensuremath{#1}}
+\newcommand{\degreeCelsius}{^\circ\mathrm{C}}
+\newcommand{\micro}{\mu}
+\newcommand{\metre}{\mathrm{m}}
+\newcommand{\kelvin}{\mathrm{K}}
+\newcommand{\milli}{\mathrm{m}}
+\newcommand{\volt}{\mathrm{V}}
+
+\title{L3 - Wyznaczanie współczynnika emisyjności powierzchni metali}
+\author{Filip Będkowski - odrabienie zajęć 11.12.2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Podstawy teoretyczne}
+Ciało o temperaturze wyższej od zera bezwzględnego emituje promieniowanie
+cieplne. Wartość emisyjności określa, jak intensywnie powierzchnia emituje
+promieniowanie w porównaniu z ciałem doskonale czarnym. W ogólności zależy
+ona od temperatury, długości fali, stanu powierzchni i materiału.
+
+Dla pirometru radiacyjnego, na podstawie prawa Stefana--Boltzmanna,
+emisyjność całkowitą wyznaczamy z zależności
+\begin{equation}
+  \varepsilon_T = \left(\frac{T_{\mathrm{cz}}}{T_{\mathrm{rz}}}\right)^4,
+  \label{eq:radiacyjny}
+\end{equation}
+gdzie temperatury \(T_{\mathrm{cz}}\) i \(T_{\mathrm{rz}}\) są wyrażone
+w kelwinach. \(T_{\mathrm{cz}}\) jest temperaturą ciała czarnego odczytaną
+z charakterystyki pirometru, a \(T_{\mathrm{rz}}\) jest temperaturą rzeczywistą
+płytki.
+
+Dla pirometru monochromatycznego o efektywnej długości fali
+\(\lambda_e=0{,}65\ \si{\micro\metre}\) korzystamy z zależności Plancka:
+\begin{equation}
+  \varepsilon_{\lambda_e}
+  = \exp\left[
+      \frac{c_2}{\lambda_e}
+      \left(\frac{1}{T_{\mathrm{rz}}}
+            -\frac{1}{T_L}\right)
+    \right],
+  \label{eq:monochromatyczny}
+\end{equation}
+gdzie \(T_L\) oznacza temperaturę luminancyjną wskazywaną przez pirometr,
+\(c_2=1{,}438\cdot10^{-2}\ \si{\metre\kelvin}\), a temperatury podajemy
+w kelwinach.
+
+\section{Stanowisko i przebieg pomiarów}
+Badanym obiektem była metalowa płytka ogrzewana w piecu elektrycznym.
+Temperaturę rzeczywistą odczytywaliśmy z termoelementu umieszczonego
+w płytce. Temperaturę porównawczą odczytywaliśmy pirometrami bezkontaktowymi;
+kamerą termowizyjną wykonaliśmy dodatkowo odczyty dla trzech ustawień
+emisyjności: \(0{,}60\), \(0{,}85\) i \(0{,}95\).
+
+Zgodnie z instrukcją włączyliśmy piec i zasilanie przyrządów, a pomiary
+prowadziliśmy po osiągnięciu zakresu pracy pirometrów. Schemat poniżej
+przedstawia uproszczone rozmieszczenie elementów stanowiska.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      block/.style={draw, rounded corners, align=center, minimum height=1cm,
+                    minimum width=2.5cm},
+      >={stealth}
+    ]
+    \node[block] (furnace) at (0,0) {Piec\\elektryczny};
+    \node[block] (plate) at (4,0) {Płytka\\metalowa};
+    \node[block] (sensor) at (4,-2) {Termoelement\\(\(T_{\mathrm{rz}}\))};
+    \node[block] (pyro) at (8,1) {Pirometry};
+    \node[block] (camera) at (8,-1) {Kamera\\termowizyjna};
+    \draw[->] (furnace) -- (plate);
+    \draw[->] (plate) -- (sensor);
+    \draw[->] (plate) -- (pyro);
+    \draw[->] (plate) -- (camera);
+  \end{tikzpicture}
+  \caption{Uproszczony schemat stanowiska pomiarowego.}
+\end{figure}
+
+\section{Wyniki pomiarów}
+Temperatury w arkuszu pomiarowym zapisano w stopniach Celsjusza, a napięcia
+pirometru radiacyjnego w miliwoltach. Temperaturę ciała czarnego
+\(T_{\mathrm{cz}}\) odczytaliśmy z charakterystyki termometrycznej
+pirometru StR 1871 dołączonej do instrukcji. Odczyty z wykresu są
+przybliżone; ich niepewność graficzna wynosi kilka stopni Celsjusza.
+
+\begin{table}[H]
+  \centering
+  \caption{Pomiary pirometrem radiacyjnym i odpowiadające im odczyty
+  charakterystyki kalibracyjnej.}
+  \label{tab:radiacyjny}
+  \begin{tabular}{r r r r}
+    \toprule
+    Nr & \(T_{\mathrm{rz}}\) [\si{\degreeCelsius}] &
+    \(U\) [\si{\milli\volt}] &
+    \(T_{\mathrm{cz}}\) [\si{\degreeCelsius}] \\
+    \midrule
+    1 & 1069 & 1.40 & 912 \\
+    2 & 1065 & 1.40 & 912 \\
+    3 & 1059 & 1.25 & 889 \\
+    4 & 1042 & 1.25 & 889 \\
+    5 & 1018 & 1.10 & 861 \\
+    6 & 1019 & 1.10 & 861 \\
+    7 & 1007 & 1.05 & 852 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Pomiary pirometrem monochromatycznym z zanikającym włóknem.}
+  \label{tab:monochromatyczny}
+  \begin{tabular}{r r r}
+    \toprule
+    Nr & \(T_{\mathrm{rz}}\) [\si{\degreeCelsius}] &
+    \(T_L\) [\si{\degreeCelsius}] \\
+    \midrule
+    1 & 1065 & 1040 \\
+    2 & 1066 & 1020 \\
+    3 & 1046 & 1030 \\
+    4 & 1010 & 1000 \\
+    5 & 1020 & 1000 \\
+    6 & 1013 & 1000 \\
+    7 & 1001 & 980 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Odczyty kamery termowizyjnej. Każdy zestaw zawiera dwa odczyty
+  punktowe oraz odczyt obszaru.}
+  \label{tab:termowizja}
+  \begin{tabular}{c r r r r}
+    \toprule
+    \(\varepsilon\) & \(T_{\mathrm{rz}}\) [\si{\degreeCelsius}] &
+    Punkt 1 [\si{\degreeCelsius}] & Punkt 2 [\si{\degreeCelsius}] &
+    Obszar [\si{\degreeCelsius}] \\
+    \midrule
+    0,60 & 1067 & 1486 & 1484 & 1528 \\
+    0,60 & 1028 & 1417 & 1315 & 1460 \\
+    0,60 & 1023 & 1402 & 1401 & 1442 \\
+    \midrule
+    0,85 & 1067 & 1136 & 1137 & 1167 \\
+    0,85 & 1034 & 1092 & 1090 & 1124 \\
+    0,85 & 1024 & 1078 & 1077 & 1107 \\
+    \midrule
+    0,95 & 1066 & 1045 & 1045 & 1074 \\
+    0,95 & 1037 & 1007 & 1037 & 1008 \\
+    0,95 & 1023 & 992  & 990  & 1017 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Obliczenia emisyjności}
+Stopnie Celsjusza zamieniamy na kelwiny według \(T[\si{\kelvin}]
+=t[\si{\degreeCelsius}]+273{,}15\). Przykładowo, dla pierwszego pomiaru
+pirometrem radiacyjnym:
+\[
+  T_{\mathrm{rz}} = 1069+273{,}15 = 1342{,}15\ \si{\kelvin},
+  \qquad
+  T_{\mathrm{cz}} = 912+273{,}15 = 1185{,}15\ \si{\kelvin},
+\]
+\[
+  \varepsilon_T =
+  \left(\frac{1185{,}15}{1342{,}15}\right)^4 \approx 0{,}608.
+\]
+Wyniki obliczeń z równania~\eqref{eq:radiacyjny} są
+w tabeli~\ref{tab:eps-rad}.
+
+\begin{table}[H]
+  \centering
+  \caption{Emisyjność całkowita wyznaczona pirometrem radiacyjnym.}
+  \label{tab:eps-rad}
+  \begin{tabular}{r r r r}
+    \toprule
+    Nr & \(T_{\mathrm{rz}}\) [\si{\degreeCelsius}] &
+    \(T_{\mathrm{cz}}\) [\si{\degreeCelsius}] & \(\varepsilon_T\) \\
+    \midrule
+    1 & 1069 & 912 & 0,608 \\
+    2 & 1065 & 912 & 0,615 \\
+    3 & 1059 & 889 & 0,579 \\
+    4 & 1042 & 889 & 0,610 \\
+    5 & 1018 & 861 & 0,595 \\
+    6 & 1019 & 861 & 0,594 \\
+    7 & 1007 & 852 & 0,597 \\
+    \midrule
+    \multicolumn{3}{r}{Średnia} & 0,600 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Dla pierwszego pomiaru pirometrem monochromatycznym temperatury wynoszą
+\(T_{\mathrm{rz}}=1065+273{,}15=1338{,}15\ \si{\kelvin}\) oraz
+\(T_L=1040+273{,}15=1313{,}15\ \si{\kelvin}\). Po podstawieniu do
+równania~\eqref{eq:monochromatyczny} otrzymujemy
+\[
+  \varepsilon_{\lambda_e}
+  = \exp\left[
+      \frac{1{,}438\cdot10^{-2}}{0{,}65\cdot10^{-6}}
+      \left(\frac{1}{1338{,}15}-\frac{1}{1313{,}15}\right)
+    \right] \approx 0{,}730.
+\]
+
+\begin{table}[H]
+  \centering
+  \caption{Emisyjność monochromatyczna dla \(\lambda_e=0{,}65\ \si{\micro\metre}\).}
+  \label{tab:eps-mono}
+  \begin{tabular}{r r r r}
+    \toprule
+    Nr & \(T_{\mathrm{rz}}\) [\si{\degreeCelsius}] &
+    \(T_L\) [\si{\degreeCelsius}] & \(\varepsilon_{\lambda_e}\) \\
+    \midrule
+    1 & 1065 & 1040 & 0,730 \\
+    2 & 1066 & 1020 & 0,556 \\
+    3 & 1046 & 1030 & 0,814 \\
+    4 & 1010 & 1000 & 0,873 \\
+    5 & 1020 & 1000 & 0,764 \\
+    6 & 1013 & 1000 & 0,839 \\
+    7 & 1001 & 980  & 0,748 \\
+    \midrule
+    \multicolumn{3}{r}{Średnia} & 0,760 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Wykresy}
+Na rysunku~\ref{fig:emisyjnosc} przedstawiliśmy zależność emisyjności
+od temperatury rzeczywistej. Wartości dla pirometru radiacyjnego
+wyznaczyliśmy z odczytów napięcia i charakterystyki termometrycznej,
+a wartości dla pirometru monochromatycznego z równania Plancka.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.85\textwidth,
+      height=8cm,
+      xlabel={\(T_{\mathrm{rz}}\) [\si{\degreeCelsius}]},
+      ylabel={Emisyjność},
+      xmin=990, xmax=1080,
+      ymin=0.5, ymax=0.95,
+      grid=both,
+      legend pos=south east
+    ]
+      \addplot[only marks, mark=*, blue]
+        coordinates {(1069,0.608) (1065,0.615) (1059,0.579)
+                     (1042,0.610) (1018,0.595) (1019,0.594)
+                     (1007,0.597)};
+      \addlegendentry{\(\varepsilon_T\) -- pirometr radiacyjny}
+      \addplot[only marks, mark=square*, red]
+        coordinates {(1065,0.730) (1066,0.556) (1046,0.814)
+                     (1010,0.873) (1020,0.764) (1013,0.839)
+                     (1001,0.748)};
+      \addlegendentry{\(\varepsilon_{\lambda_e}\) -- pirometr monochromatyczny}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Emisyjność płytki w funkcji temperatury rzeczywistej.}
+  \label{fig:emisyjnosc}
+\end{figure}
+
+Na rysunku~\ref{fig:termowizja} porównaliśmy temperatury obszaru wskazywane
+przez kamerę z temperaturą rzeczywistą. Pokazujemy odczyty obszaru, aby
+porównywać ten sam rodzaj wskazania dla wszystkich ustawień emisyjności;
+odczyty punktowe pozostawiliśmy w tabeli~\ref{tab:termowizja}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.85\textwidth,
+      height=8cm,
+      xlabel={\(T_{\mathrm{rz}}\) [\si{\degreeCelsius}]},
+      ylabel={\(T_{\mathrm{zm}}\) obszaru [\si{\degreeCelsius}]},
+      xmin=1010, xmax=1080,
+      ymin=950, ymax=1600,
+      xtick distance=20,
+      grid=both,
+      legend pos=north west
+    ]
+      \addplot[mark=*, blue]
+        coordinates {(1067,1528) (1028,1460) (1023,1442)};
+      \addlegendentry{\(\varepsilon=0{,}60\)}
+      \addplot[mark=square*, red]
+        coordinates {(1067,1167) (1034,1124) (1024,1107)};
+      \addlegendentry{\(\varepsilon=0{,}85\)}
+      \addplot[mark=triangle*, teal]
+        coordinates {(1066,1074) (1037,1008) (1023,1017)};
+      \addlegendentry{\(\varepsilon=0{,}95\)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Temperatura wskazywana przez kamerę termowizyjną w funkcji
+  temperatury rzeczywistej dla różnych ustawień emisyjności.}
+  \label{fig:termowizja}
+\end{figure}
+
+\section{Wnioski}
+\begin{enumerate}
+  \item Wyznaczona średnia emisyjność całkowita wyniosła około \(0{,}600\).
+  Rozrzut wyników (\(0{,}579\)--\(0{,}615\)) może wynikać z przybliżonego
+  odczytu temperatury z charakterystyki pirometru i niepewności pomiarów.
+  \item Średnia emisyjność monochromatyczna przy
+  \(\lambda_e=0{,}65\ \si{\micro\metre}\) wyniosła około \(0{,}760\).
+  Wyniki indywidualne wykazują większy rozrzut, co wskazuje na wrażliwość
+  obliczeń na różnicę temperatur rzeczywistej i luminancyjnej oraz możliwy
+  błąd odczytu pirometru.
+  \item Odczyt kamery zależał od ustawionej emisyjności. Przy
+  \(\varepsilon=0{,}60\) temperatura obszaru była wyższa niż przy
+  \(\varepsilon=0{,}85\) i \(0{,}95\). Najbliższe temperaturze rzeczywistej
+  wskazania uzyskaliśmy dla ustawienia \(0{,}95\), co pokazuje znaczenie
+  prawidłowego ustawienia emisyjności w kamerze.
+  \item Dla pirometru radiacyjnego przyjęliśmy wartości \(T_{\mathrm{cz}}\)
+  odczytane z krzywej kalibracyjnej; dlatego obliczona emisyjność całkowita
+  jest przybliżona. Temperatura luminancyjna nie jest równa temperaturze
+  rzeczywistej, więc do obliczeń emisyjności monochromatycznej konieczna
+  była korekta opisana równaniem~\eqref{eq:monochromatyczny}.
+\end{enumerate}
+
+\end{document}
