@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{polski}
+\usepackage[a4paper, top=1.8cm, bottom=2.0cm, left=2.0cm, right=2.0cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, patterns, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{btblue}{RGB}{0, 95, 168}
+\definecolor{pasorange}{RGB}{217, 95, 2}
+\definecolor{aktred}{RGB}{190, 30, 45}
+\definecolor{softgray}{RGB}{245, 247, 250}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\labelitemi}{\raisebox{0.15ex}{\tiny$\bullet$}}
+
+\begin{document}
+
+% --- Tabelka nagłówkowa zgodna z formatką sprawozdania ---
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|p{2.3cm}|X|p{6.2cm}|}
+\hline
+\textit{Grupa lab.} \newline \phantom{x} &
+\textit{Data wykonania} \newline \textbf{02.12.2026} &
+\textit{Data odbioru} \newline \phantom{x} \\
+\hline
+\multicolumn{3}{|l|}{\textit{Temat ćwiczenia}} \\
+\multicolumn{3}{|l|}{\textbf{10. Bluetooth}} \\
+\hline
+\multicolumn{2}{|l|}{\textit{Imiona i nazwiska.} \newline \textbf{Filip Będkowski, Danylo Drygo}} &
+\textit{Ocena i uwagi} \newline \phantom{x} \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1.15}
+
+\vspace{0.5cm}
+\begin{center}
+    {\Large \textbf{Część praktyczna}}
+\end{center}
+\vspace{0.2cm}
+
+% ==============================================================================
+\section{Opis wykonanego ćwiczenia}
+% ==============================================================================
+
+Celem ćwiczenia było zbadanie wpływu odległości między urządzeniami oraz obecności przeszkód pasywnych i aktywnych zakłóceń w paśmie $2{,}4\text{ GHz}$ na czas przesyłania pliku oraz efektywną przepustowość transmisji w technologii Bluetooth. Pomiary zrealizowano wewnątrz budynku (na korytarzu na 5.\ piętrze) według scenariusza nr~1 dla trzech wariantów: bez przeszkód, z przeszkodą pasywną oraz z przeszkodą aktywną.
+
+\subsection{Sprzęt i oprogramowanie}
+
+Do realizacji ćwiczenia wykorzystano następujący zestaw urządzeń i oprogramowania:
+\begin{itemize}
+    \item \textbf{Urządzenie nr 1 (stacjonarne):} laptop wyposażony w moduł bezprzewodowy \textbf{Bluetooth 5.2}, umieszczony na stałe w punkcie początkowym ($d = 0\text{ m}$).
+    \item \textbf{Urządzenie nr 2 (mobilne):} smartfon wyposażony w moduł bezprzewodowy \textbf{Bluetooth 5.3}, przemieszczany kolejno do punktów pomiarowych wzdłuż korytarza.
+    \item \textbf{Urządzenie do pomiaru czasu:} stoper elektroniczny w telefonie o dokładności pomiaru $0{,}1\text{ s}$ (część odczytów zapisano z dokładnością do $0{,}01\text{ s}$).
+    \item \textbf{Oprogramowanie:} fabryczne oprogramowanie systemowe urządzeń umożliwiające bezpośredni transfer plików przez Bluetooth (profil OPP/OBEX).
+    \item \textbf{Przeszkoda pasywna (wariant b):} przegroda budowlana / drzwi na korytarzu znajdujące się w pobliżu urządzenia stacjonarnego (przed punktem $8\text{ m}$).
+    \item \textbf{Przeszkoda aktywna (wariant c):} równolegle pracująca transmisja audio na słuchawki Bluetooth oraz aktywne połączenie Wi-Fi w paśmie $2{,}4\text{ GHz}$ (strumieniowanie muzyki w aplikacji Spotify), generujące ruch zakłócający w tym samym paśmie ISM.
+    \item \textbf{Plik testowy:} początkowo podjęto próbę przesłania pliku o rozmiarze $1{,}75\text{ MB}$ --- czas transmisji w odległości $1\text{ m}$ wyniósł $48\text{ s}$, co znacząco przekraczało zalecany w instrukcji przedział $5\text{--}12\text{ s}$. Z tego względu rozmiar pliku zmniejszono do \textbf{$0{,}75\text{ MB}$}, dla którego pojedynczy pomiar referencyjny w odległości $1\text{ m}$ wyniósł \textbf{$13{,}62\text{ s}$}.
+\end{itemize}
+
+\subsection{Schemat ćwiczenia}
+
+Pomiary przeprowadzono na korytarzu na 5.\ piętrze w 10 punktach pomiarowych oddalonych od siebie co $4\text{ m}$, w zakresie odległości od $4\text{ m}$ do $40\text{ m}$. W każdym punkcie wykonywano po dwa przesyły pliku w tym samym kierunku transmisji, notując czasy $t_1$ oraz $t_2$. Schemat stanowiska pomiarowego dla wszystkich trzech wariantów przedstawiono na rysunku~\ref{fig:schemat}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    dev/.style={draw=btblue, fill=btblue!8, rounded corners=3pt, thick, minimum width=2.4cm, minimum height=1.1cm, align=center, font=\small},
+    point/.style={circle, draw=btblue!80!black, fill=btblue!20, inner sep=1.8pt, font=\scriptsize},
+    obs/.style={draw=pasorange, fill=pasorange!15, thick, minimum width=0.35cm, minimum height=1.8cm},
+    interf/.style={draw=aktred, fill=aktred!10, rounded corners=3pt, thick, dashed, align=center, font=\footnotesize}
+]
+    % Korytarz - tło
+    \draw[fill=softgray, draw=gray!50] (-0.3,-1.25) rectangle (15.4,1.25);
+    \node[anchor=north east, font=\scriptsize\itshape, gray] at (15.3,1.2) {Korytarz (5.\ piętro)};
+
+    % Urządzenie 1
+    \node[dev] (u1) at (1.1,0) {\textbf{Urządzenie 1}\\Laptop (BT 5.2)\\[-1pt]\scriptsize stacjonarne ($0\text{ m}$)};
+
+    % Oś odległości
+    \draw[-{Stealth[length=2.5mm]}, thick, gray!70!black] (2.4,0) -- (14.9,0) node[right, font=\scriptsize] {$d\text{ [m]}$};
+
+    % Punkty pomiarowe
+    \foreach \x/\d in {3.4/4, 4.6/8, 5.8/12, 7.0/16, 8.2/20, 9.4/24, 10.6/28, 11.8/32, 13.0/36, 14.2/40} {
+        \node[point] (p\d) at (\x,0) {};
+        \node[below=4pt of p\d, font=\scriptsize] {\d\,m};
+    }
+
+    % Urządzenie 2 (przykładowe położenie)
+    \node[dev, draw=btblue!80!black, fill=white] (u2) at (12.6, 2.45) {\textbf{Urządzenie 2}\\Telefon (BT 5.3)\\[-1pt]\scriptsize mobilne ($4\text{--}40\text{ m}$)};
+    \draw[->, thick, dashed, btblue] (u2.south) -- (11.8, 0.25);
+    \draw[<->, thick, btblue!70] (5.8, -0.82) -- (10.6, -0.82) node[midway, below=1pt, font=\scriptsize] {krok $\Delta d = 4\text{ m}$};
+
+    % Przeszkoda pasywna
+    \node[obs, label={[font=\scriptsize\bfseries, text=pasorange, yshift=2pt]above:Przeszkoda pasywna (b)}] (pas) at (3.95, 0) {};
+    \node[font=\scriptsize, text=pasorange, below=14pt of pas] {(między $0\text{ m}$ a $8\text{ m}$)};
+
+    % Przeszkoda aktywna
+    \node[interf] (akt) at (2.1, 2.45) {\textbf{Przeszkoda aktywna (c)}\\Słuchawki BT + Wi-Fi $2{,}4\text{ GHz}$\\(Spotify)};
+    \draw[->, thick, dotted, aktred] (akt.south) -- (2.7, 0.15);
+
+\end{tikzpicture}
+\caption{Schemat układu pomiarowego dla wariantów: (a) bez przeszkód, (b) z przeszkodą pasywną oraz (c) z przeszkodą aktywną.}
+\label{fig:schemat}
+\end{figure}
+
+W wariancie (b), zgodnie z instrukcją, pomiary rozpoczęto od pierwszego punktu znajdującego się za przeszkodą pasywną, czyli od odległości $8\text{ m}$. Ze względu na realizację ćwiczenia w grudniu wewnątrz budynku, nie wykonywano dodatkowego wariantu (d) w otwartej przestrzeni na zewnątrz.
+
+\subsection{Wyniki pomiarów}
+
+W tabelach~\ref{tab:wyniki_bez}, \ref{tab:wyniki_pas} oraz \ref{tab:wyniki_akt} zestawiono zmierzone czasy transmisji pliku o rozmiarze $S = 0{,}75\text{ MB}$ w poszczególnych punktach odległościowych wraz z wyznaczoną średnią arytmetyczną czasu $\bar{t}$, względną różnicą między pomiarami $\delta$ oraz wyliczoną przepustowością transmisji $R$.
+
+\begin{table}[H]
+\centering
+\caption{Wyniki pomiarów dla wariantu (a) --- transmisja bez przeszkód (plik $0{,}75\text{ MB}$).}
+\label{tab:wyniki_bez}
+\begin{tabular}{cccccc}
+\toprule
+Odległość $d$ [m] & $t_1$ [s] & $t_2$ [s] & Średnia $\bar{t}$ [s] & Różnica $\delta$ [\%] & Przepustowość $R$ [kb/s] \\
+\midrule
+1 (ref.) & 13,62 & ---   & 13,62 & ---   & 440,5 \\
+\midrule
+4        & 15,60 & 15,35 & 15,48 & 1,6   & 387,7 \\
+8        & 28,80 & 20,90 & 24,85 & 37,8* & 241,4 \\
+12       & 22,90 & 33,00 & 27,95 & 44,1* & 214,7 \\
+16       & 27,10 & 29,30 & 28,20 & 8,1   & 212,8 \\
+20       & 28,80 & 25,70 & 27,25 & 12,1  & 220,2 \\
+24       & 26,20 & 30,50 & 28,35 & 16,4  & 211,6 \\
+28       & 29,20 & 29,00 & 29,10 & 0,7   & 206,2 \\
+32       & 39,20 & 71,70 & 55,45 & 82,9* & 108,2 \\
+36       & 23,50 & 36,00 & 29,75 & 53,2* & 201,7 \\
+40       & 30,40 & 29,00 & 29,70 & 4,8   & 202,0 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Średnia (dla zakresu 4--40 m)}} & \textbf{29,61} & --- & \textbf{220,7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Wyniki pomiarów dla wariantu (b) --- transmisja z przeszkodą pasywną (plik $0{,}75\text{ MB}$).}
+\label{tab:wyniki_pas}
+\begin{tabular}{cccccc}
+\toprule
+Odległość $d$ [m] & $t_1$ [s] & $t_2$ [s] & Średnia $\bar{t}$ [s] & Różnica $\delta$ [\%] & Przepustowość $R$ [kb/s] \\
+\midrule
+8        & 20,10 & 16,68 & 18,39 & 20,5  & 326,3 \\
+12       & 26,40 & 25,90 & 26,15 & 1,9   & 229,4 \\
+16       & 31,30 & 38,90 & 35,10 & 24,3  & 170,9 \\
+20       & 32,80 & 52,20 & 42,50 & 59,1* & 141,2 \\
+24       & 53,40 & 48,50 & 50,95 & 10,1  & 117,8 \\
+28       & 46,00 & 66,90 & 56,45 & 45,4* & 106,3 \\
+32       & 61,00 & 47,40 & 54,20 & 28,7  & 110,7 \\
+36       & BŁĄD  & BŁĄD  & ---   & ---   & brak poł. \\
+40       & 58,00 & 97,20 & 77,60 & 67,6* & 77,3 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Średnia (8--40 m, bez 36 m)}} & \textbf{45,17} & --- & \textbf{160,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Wyniki pomiarów dla wariantu (c) --- transmisja z przeszkodą aktywną: słuchawki BT + Wi-Fi Spotify (plik $0{,}75\text{ MB}$).}
+\label{tab:wyniki_akt}
+\begin{tabular}{cccccc}
+\toprule
+Odległość $d$ [m] & $t_1$ [s] & $t_2$ [s] & Średnia $\bar{t}$ [s] & Różnica $\delta$ [\%] & Przepustowość $R$ [kb/s] \\
+\midrule
+4        & 31,00 & 33,30 & 32,15 & 7,4   & 186,6 \\
+8        & 44,70 & 47,20 & 45,95 & 5,6   & 130,6 \\
+12       & 60,20 & 52,50 & 56,35 & 14,7  & 106,5 \\
+16       & 50,70 & 58,70 & 54,70 & 15,8  & 109,7 \\
+20       & 55,00 & 51,90 & 53,45 & 6,0   & 112,3 \\
+24       & 55,30 & 68,00 & 61,65 & 23,0  & 97,3 \\
+28       & 58,10 & 58,40 & 58,25 & 0,5   & 103,0 \\
+32       & 54,50 & 52,40 & 53,45 & 4,0   & 112,3 \\
+36       & 80,00 & 65,00 & 72,50 & 23,1  & 82,8 \\
+40       & 69,00 & 59,70 & 64,35 & 15,6  & 93,2 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Średnia (dla zakresu 4--40 m)}} & \textbf{55,28} & --- & \textbf{113,4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{-0.2cm}
+{\footnotesize * Gwiazdką oznaczono punkty, w których względna różnica między dwoma pomiarami $\delta = \frac{|t_1 - t_2|}{\min(t_1, t_2)} \cdot 100\%$ przekroczyła próg $30\%$.}
+
+% ==============================================================================
+\section{Opracowanie wyników}
+% ==============================================================================
+
+\subsection{Metodyka obliczeń i analiza rozbieżności pomiarowych}
+
+Przepustowość efektywną transmisji $R$ dla każdego punktu pomiarowego obliczono jako iloraz rozmiaru przesyłanego pliku w kilobitach (przyjmując konwersję dziesiętną $1\text{ MB} = 1000\text{ kB} = 8000\text{ kb}$) oraz średniego czasu transmisji $\bar{t} = \frac{t_1 + t_2}{2}$:
+\begin{equation}
+    R = \frac{S_{\text{bit}}}{\bar{t}} = \frac{0{,}75 \cdot 8000\text{ kb}}{\bar{t}} = \frac{6000}{\bar{t}} \;\left[\frac{\text{kb}}{\text{s}}\right].
+\end{equation}
+
+Zgodnie z punktem 4 instrukcji laboratoryjnej sprawdzono różnicę między pomiarami $t_1$ i $t_2$ w poszczególnych punktach:
+\begin{itemize}
+    \item W wariancie \textbf{bez przeszkód} rozbieżność przekraczająca $30\%$ wystąpiła w czterech punktach: dla $8\text{ m}$ ($37{,}8\%$), $12\text{ m}$ ($44{,}1\%$), $32\text{ m}$ ($82{,}9\%$, gdzie $t_2 = 71{,}7\text{ s}$ wobec $t_1 = 39{,}2\text{ s}$) oraz $36\text{ m}$ ($53{,}2\%$). Najbardziej wyraźna wartość odstająca przy $32\text{ m}$ zaniżyła wyliczoną przepustowość w tym punkcie do $108{,}2\text{ kb/s}$ (gdyby przyjąć $t_1 = 39{,}2\text{ s}$, przepustowość wyniosłaby $153{,}1\text{ kb/s}$).
+    \item W wariancie z \textbf{przeszkodą pasywną} różnica powyżej $30\%$ pojawiła się przy $20\text{ m}$ ($59{,}1\%$), $28\text{ m}$ ($45{,}4\%$) oraz $40\text{ m}$ ($67{,}6\%$). Ponadto w punkcie $36\text{ m}$ obie próby zakończyły się niepowodzeniem (\texttt{BŁĄD} transmisji).
+    \item W wariancie z \textbf{przeszkodą aktywną} wszystkie dziesięć punktów mieściło się poniżej progu $30\%$ (maksymalna różnica wyniosła $23{,}1\%$ przy $36\text{ m}$), co świadczy o tym, że stałe zakłócenia w paśmie $2{,}4\text{ GHz}$ utrzymywały transmisję w sposób powtarzalny na obniżonym poziomie.
+\end{itemize}
+W trakcie zajęć przy wskazanych wyżej punktach o różnicy przekraczającej $30\%$ nie wykonano trzeciego pomiaru weryfikacyjnego, dlatego w obliczeniach zachowano oba zmierzone czasy, uwzględniając tę okoliczność w interpretacji wykresów.
+
+\subsection{Porównanie serii pomiarowych na wykresach}
+
+Na rysunkach~\ref{fig:wykres_przep} i~\ref{fig:wykres_czas} przedstawiono porównanie uzyskanej przepustowości transmisji oraz średnich czasów przesyłania pliku w funkcji odległości dla wszystkich trzech serii pomiarowych.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,
+    height=7.2cm,
+    xlabel={Odległość między urządzeniami $d$ [m]},
+    ylabel={Przepustowość transmisji $R$ [kb/s]},
+    xmin=0, xmax=42,
+    ymin=0, ymax=460,
+    xtick={1,4,8,12,16,20,24,28,32,36,40},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt, draw=gray!45},
+    legend pos=north east,
+    legend cell align={left},
+    legend style={fill=white, fill opacity=0.9, draw=gray!60, font=\small}
+]
+% Bez przeszkód (w tym punkt ref. 1 m)
+\addplot[color=btblue, mark=*, mark size=2.3pt, very thick] coordinates {
+    (1, 440.5) (4, 387.7) (8, 241.4) (12, 214.7) (16, 212.8)
+    (20, 220.2) (24, 211.6) (28, 206.2) (32, 108.2) (36, 201.7) (40, 202.0)
+};
+\addlegendentry{Bez przeszkód (wariant a)}
+
+% Przeszkoda pasywna (z przerwą w punkcie 36 m - BŁĄD)
+\addplot[color=pasorange, mark=square*, mark size=2.2pt, very thick, dashed] coordinates {
+    (8, 326.3) (12, 229.4) (16, 170.9) (20, 141.2)
+    (24, 117.8) (28, 106.3) (32, 110.7)
+};
+\addlegendentry{Przeszkoda pasywna (wariant b)}
+
+\addplot[color=pasorange, mark=square*, mark size=2.2pt, very thick, dashed, forget plot] coordinates {
+    (40, 77.3)
+};
+\addplot[color=pasorange, mark=x, mark size=4pt, very thick, only marks, forget plot] coordinates {
+    (36, 0)
+};
+\node[anchor=south, font=\scriptsize\bfseries, text=pasorange] at (axis cs:36,8) {BŁĄD};
+
+% Przeszkoda aktywna
+\addplot[color=aktred, mark=triangle*, mark size=2.6pt, very thick, dotted] coordinates {
+    (4, 186.6) (8, 130.6) (12, 106.5) (16, 109.7) (20, 112.3)
+    (24, 97.3) (28, 103.0) (32, 112.3) (36, 82.8) (40, 93.2)
+};
+\addlegendentry{Przeszkoda aktywna (wariant c)}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Porównanie przepustowości transmisji Bluetooth $R(d)$ dla badanych wariantów (krzyżyk przy $36\text{ m}$ w wariancie pasywnym oznacza nieudaną próbę transferu).}
+\label{fig:wykres_przep}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,
+    height=6.5cm,
+    xlabel={Odległość między urządzeniami $d$ [m]},
+    ylabel={Średni czas przesyłania $\bar{t}$ [s]},
+    xmin=0, xmax=42,
+    ymin=0, ymax=85,
+    xtick={1,4,8,12,16,20,24,28,32,36,40},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt, draw=gray!45},
+    legend pos=north west,
+    legend cell align={left},
+    legend style={fill=white, fill opacity=0.9, draw=gray!60, font=\small}
+]
+\addplot[color=btblue, mark=*, mark size=2.3pt, very thick] coordinates {
+    (1, 13.62) (4, 15.48) (8, 24.85) (12, 27.95) (16, 28.20)
+    (20, 27.25) (24, 28.35) (28, 29.10) (32, 55.45) (36, 29.75) (40, 29.70)
+};
+\addlegendentry{Bez przeszkód (wariant a)}
+
+\addplot[color=pasorange, mark=square*, mark size=2.2pt, very thick, dashed] coordinates {
+    (8, 18.39) (12, 26.15) (16, 35.10) (20, 42.50)
+    (24, 50.95) (28, 56.45) (32, 54.20)
+};
+\addlegendentry{Przeszkoda pasywna (wariant b)}
+
+\addplot[color=pasorange, mark=square*, mark size=2.2pt, very thick, dashed, forget plot] coordinates {
+    (40, 77.60)
+};
+
+\addplot[color=aktred, mark=triangle*, mark size=2.6pt, very thick, dotted] coordinates {
+    (4, 32.15) (8, 45.95) (12, 56.35) (16, 54.70) (20, 53.45)
+    (24, 61.65) (28, 58.25) (32, 53.45) (36, 72.50) (40, 64.35)
+};
+\addlegendentry{Przeszkoda aktywna (wariant c)}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Porównanie średniego czasu przesyłania pliku $0{,}75\text{ MB}$ w funkcji odległości.}
+\label{fig:wykres_czas}
+\end{figure}
+
+\subsection{Porównanie wyników ze specyfikacją teoretyczną standardów Bluetooth}
+
+W ćwiczeniu uczestniczyły urządzenia obsługujące standardy \textbf{Bluetooth 5.2} (laptop) oraz \textbf{Bluetooth 5.3} (smartfon). Ponieważ oba urządzenia komunikowały się ze sobą, maksymalne parametry zestawionego łącza ogranicza starszy z nich (Bluetooth 5.2) oraz wykorzystany profil przesyłania plików (klasyczny tryb BR/EDR z protokołem OBEX/OPP zamiast trybu Low Energy). W tabeli~\ref{tab:teoria_vs_pomiar} zestawiono dane katalogowe podane w instrukcji do ćwiczenia z wynikami uzyskanymi w laboratorium.
+
+\begin{table}[H]
+\centering
+\caption{Zestawienie parametrów teoretycznych użytych standardów Bluetooth z wynikami pomiarów.}
+\label{tab:teoria_vs_pomiar}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+Parametr & BT 5.2 (Laptop) & BT 5.3 (Telefon) & Wyniki zmierzone w ćwiczeniu \\
+\midrule
+Przepustowość teoretyczna &
+do $2\text{ Mb/s}$ w trybie LE (klasyczny tryb BR/EDR: do $3\text{ Mb/s}$ w modulacji EDR) &
+do $2\text{ Mb/s}$ w trybie LE (klasyczny tryb BR/EDR: do $3\text{ Mb/s}$) &
+Maksymalnie $440{,}5\text{ kb/s}$ przy $1\text{ m}$ ($387{,}7\text{ kb/s}$ przy $4\text{ m}$); średnio $220{,}7\text{ kb/s}$ bez przeszkód, $160{,}0\text{ kb/s}$ z przeszkodą pasywną oraz $113{,}4\text{ kb/s}$ z przeszkodą aktywną. \\
+\addlinespace
+Zasięg teoretyczny / typowy w budynkach &
+do $200\text{--}240\text{ m}$ w terenie otwartym; \textbf{ok. $40\text{ m}$ w budynkach} &
+do $200\text{ m}$ w terenie otwartym; \textbf{ok. $40\text{ m}$ w budynkach} &
+Skuteczna transmisja do $40\text{ m}$ (maksymalny badany punkt na korytarzu); w wariancie pasywnym na $36\text{ m}$ wystąpił błąd połączenia (\texttt{BŁĄD}), a przy $40\text{ m}$ silny spadek prędkości do $77{,}3\text{ kb/s}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Uzyskana przepustowość użytkowa ($77{,}3\text{--}440{,}5\text{ kb/s}$, czyli ok.\ $0{,}08\text{--}0{,}44\text{ Mb/s}$) stanowi jedynie ok.\ $4\text{--}22\%$ przepustowości teoretycznej $2\text{ Mb/s}$ (lub $3\text{--}15\%$ dla $3\text{ Mb/s}$ w EDR). Wynika to z kilku czynników:
+\begin{enumerate}
+    \item Transfer plików w systemach operacyjnych realizowany jest przez klasyczne profile warstwy wyższej (OBEX/OPP nad RFCOMM i L2CAP), które wprowadzają znaczny narzut nagłówków, procedur potwierdzania (ACK) oraz pauz między kolejnymi pakietami.
+    \item Wartości katalogowe ($2\text{ Mb/s}$ dla LE lub $3\text{ Mb/s}$ dla EDR) dotyczą surowej warstwy fizycznej w warunkach bezbłędnych, bez retransmisji i współdzielenia czasu radiowego.
+    \item Zasięg praktyczny uzyskany na korytarzu ($40\text{ m}$ bez przeszkód oraz granica stabilności w okolicach $36\text{--}40\text{ m}$ z przeszkodą pasywną) bardzo dobrze odpowiada wartości podanej w instrukcji dla budynków (ok.\ $40\text{ m}$).
+\end{enumerate}
+
+\subsection{Ocena wpływu otoczenia na uzyskane wyniki}
+
+Analiza przebiegów na rysunkach~\ref{fig:wykres_przep} i~\ref{fig:wykres_czas} pozwala wyraźnie rozróżnić wpływ poszczególnych czynników środowiskowych:
+\begin{itemize}
+    \item \textbf{Wpływ samej odległości (wariant bez przeszkód):} między $1\text{ m}$ a $8\text{ m}$ obserwuje się wyraźny spadek przepustowości z $440{,}5\text{ kb/s}$ do $241{,}4\text{ kb/s}$, natomiast na dalszym odcinku korytarza ($12\text{--}40\text{ m}$) prędkość stabilizuje się na poziomie ok.\ $202\text{--}220\text{ kb/s}$ (z wyjątkiem pojedynczego skoku czasu w punkcie $32\text{ m}$). Wynika to ze zjawiska falowodowego na długim korytarzu oraz adaptacji mechanizmów transmisji Bluetooth.
+    \item \textbf{Wpływ przeszkody pasywnej:} przegroda umieszczona w pobliżu urządzenia nadawczego powoduje systematyczne tłumienie sygnału wraz ze wzrostem odległości. Podczas gdy przy $8\text{ m}$ przepustowość wynosiła jeszcze $326{,}3\text{ kb/s}$ (nieoczekiwanie nieznacznie więcej niż w wariancie bez przeszkód przy $8\text{ m}$, co może wynikać z chwilowego zaniku zakłóceń tła lub korzystnego odbicia wielodrogowego), od $16\text{ m}$ w górę następuje wyraźna degradacja: przepustowość spada ze $170{,}9\text{ kb/s}$ aż do $77{,}3\text{ kb/s}$ przy $40\text{ m}$, a przy $36\text{ m}$ nastąpiło zerwanie transferu (\texttt{BŁĄD}). Średnia przepustowość ($160{,}0\text{ kb/s}$) była o $27{,}5\%$ niższa niż w wariancie bez przeszkód.
+    \item \textbf{Wpływ przeszkody aktywnej:} równoczesne korzystanie ze słuchawek Bluetooth oraz transmisji Wi-Fi $2{,}4\text{ GHz}$ (Spotify) w bezpośrednim sąsiedztwie urządzenia spowodowało najsilniejszy spadek wydajności w całym zakresie odległości. Już przy $4\text{ m}$ przepustowość zmalała ponad dwukrotnie (z $387{,}7\text{ kb/s}$ do $186{,}6\text{ kb/s}$), a od $12\text{ m}$ do $40\text{ m}$ utrzymywała się w przedziale $82{,}8\text{--}112{,}3\text{ kb/s}$. Średnia przepustowość w tym wariancie ($113{,}4\text{ kb/s}$) była niemal dwukrotnie niższa ($-48{,}6\%$) niż w pomiarach bez przeszkód. Dzieje się tak, ponieważ dodatkowe urządzenia współdzielą pasmo $2{,}4\text{ GHz}$ (oraz zasoby czasowe karty bezprzewodowej / modułu BT), co mimo mechanizmu przeskoku częstotliwości (FHSS, $1600\text{ skoków/s}$) prowadzi do kolizji pakietów i częstych retransmisji.
+\end{itemize}
+
+% ==============================================================================
+\section{Wnioski}
+% ==============================================================================
+
+\begin{enumerate}
+    \item Rzeczywista przepustowość użytkowa przy przesyłaniu plików przez Bluetooth ($77{,}3\text{--}440{,}5\text{ kb/s}$) jest wielokrotnie niższa od teoretycznej przepustowości warstwy fizycznej standardów BT 5.2 i 5.3 ($2\text{ Mb/s}$ dla LE / $3\text{ Mb/s}$ dla BR+EDR), co jest rezultatem narzutu protokołów wyższych warstw (OBEX/L2CAP), potwierdzeń odbioru oraz niedoskonałości kanału radiowego.
+    \item Uzyskany wewnątrz budynku zasięg transmisji (do $40\text{ m}$, z pierwszym błędem transferu w wariancie pasywnym na $36\text{ m}$) dobrze potwierdza katalogowy zasięg praktyczny standardu Bluetooth 5.x w pomieszczeniach (ok.\ $40\text{ m}$).
+    \item Przeszkoda pasywna powoduje narastające wraz z odległością tłumienie sygnału i niestabilność łącza na większych dystansach ($36\text{--}40\text{ m}$), obniżając średnią przepustowość z $220{,}7\text{ kb/s}$ do $160{,}0\text{ kb/s}$.
+    \item Najbardziej destrukcyjny wpływ na transfer ma przeszkoda aktywna działająca w tym samym paśmie ISM $2{,}4\text{ GHz}$ (jednoczesne przesyłanie dźwięku przez BT oraz transmisja Wi-Fi). Obniża ona przepustowość już na krótkich dystansach ($4\text{ m}$: spadek o ponad $50\%$) i redukuje średnią prędkość transmisji w całej serii pomiarowej do $113{,}4\text{ kb/s}$.
+    \item W warunkach laboratoryjnych (korytarz budynku uczelnianego) występują zmienne zakłócenia tła od innych sieci $2{,}4\text{ GHz}$, co objawiało się rozbieżnościami przekraczającymi $30\%$ między dwoma kolejnymi pomiarami w tym samym punkcie; potwierdza to zasadność wykonywania dodatkowych pomiarów powtórzeniowych w celu eliminacji wartości odstających.
+\end{enumerate}
+
+% ==============================================================================
+\clearpage
+\section*{Zdjęcia podpisanych notatek}
+% ==============================================================================
+\addcontentsline{toc}{section}{Zdjęcia podpisanych notatek}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.76\textheight, keepaspectratio]{zdj/03_wstep_str3_wyniki_bez_przeszkod_i_pasywna.jpg}
+    \caption{Podpisane notatki: pomiary bez przeszkód oraz z przeszkodą pasywną.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.76\textheight, keepaspectratio]{zdj/04_wyniki_przeszkoda_aktywna.jpg}
+    \caption{Podpisane notatki: pomiary z przeszkodą aktywną.}
+\end{subfigure}
+\end{figure}
+
+\end{document}
