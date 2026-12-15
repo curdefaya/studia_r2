@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+
+\geometry{margin=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.16\textwidth}|X|X|}
+\hline
+\textit{Grupa 6} & \textit{09.12.2026} & \textit{} \\
+\hline
+\multicolumn{3}{|l|}{\textit{07-Wireshark}} \\
+\hline
+\multicolumn{2}{|l|}{\textit{Filip Będkowski, Danylo Drygo}} & \textit{} \\
+\hline
+\end{tabularx}
+
+\vspace{1.5em}
+
+\begin{center}
+    {\Large\bfseries WSTĘP TEORETYCZNY}
+\end{center}
+
+\section*{1. Network Sniffer}
+
+Sniffer sieciowy to program lub urządzenie służące do przechwytywania i zapisywania komunikacji sieciowej. Dekodowanie zarejestrowanych pakietów pozwala sprawdzić, jakie dane są przesyłane. Narzędzia tego typu wykorzystuje się przy diagnozowaniu niezawodności i wydajności sieci.
+
+Wireshark, rozwijany od 1998 roku na zasadach licencji GNU GPL, jest jednym z najpopularniejszych snifferów i jest dostępny bez opłat.
+
+\section*{2. Protokoły}
+
+\subsection*{IP}
+
+Internet Protocol jest protokołem warstwy sieciowej modelu OSI i podstawą komunikacji internetowej. Nadal używana jest wersja IPv4, którą stopniowo zastępuje IPv6. Nagłówek IPv4 ma długość od 20 do 60 bajtów.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|*{6}{C|}}
+\hline
+\multicolumn{1}{|c|}{0--3} & 4--7 & 8--13 & 14--15 & 16--18 & 19--31 \\
+\hline
+Wersja & Długość nagłówka & Usługi zróżnicowane & ECN & \multicolumn{2}{c|}{Całkowita długość} \\
+\hline
+\multicolumn{3}{|c|}{Numer identyfikacyjny} & \multicolumn{1}{c|}{Flagi} & \multicolumn{2}{c|}{Przesunięcie} \\
+\hline
+\multicolumn{2}{|c|}{Czas życia / TTL} & \multicolumn{2}{c|}{Protokół warstwy wyższej} & \multicolumn{2}{c|}{Suma kontrolna nagłówka} \\
+\hline
+\multicolumn{6}{|c|}{Adres źródłowy IP} \\
+\hline
+\multicolumn{6}{|c|}{Adres docelowy IP} \\
+\hline
+\multicolumn{5}{|c|}{Opcje IP} & Wypełnienie \\
+\hline
+\multicolumn{6}{|c|}{Dane} \\
+\hline
+\end{tabularx}
+
+\textit{Budowa nagłówka IPv4}
+\end{center}
+
+Długość nagłówka jest podawana w słowach 32-bitowych i wynosi co najmniej pięć. Trzy początkowe bity pola usług zróżnicowanych określają priorytet: wartość 111 oznacza najwyższy, a 000 zwyczajny. Kolejne bity opisują preferencje dotyczące opóźnienia (D), przepustowości (T) i niezawodności (R). Ustawienie ECN sygnalizuje przeciążenie bufora.
+
+Numer identyfikacyjny pozwala powiązać fragmenty z datagramem, a flagi wraz z przesunięciem są używane podczas fragmentacji. TTL określa liczbę przeskoków, przez które datagram może być przekazywany; router zmniejsza tę wartość o jeden. Pole protokołu wskazuje zawartość przenoszoną w danych. Suma kontrolna służy do sprawdzania nagłówka i jest aktualizowana przy jego przetwarzaniu. Adresy źródłowy i docelowy wskazują nadawcę oraz odbiorcę, natomiast opcje są niewymagane. Wypełnienie uzupełnia nagłówek do wielokrotności 32 bitów. Minimalna długość datagramu wynosi 576 bajtów, a maksymalna 65535 bajtów.
+
+\subsection*{ICMP}
+
+Internet Control Message Protocol to protokół warstwy sieciowej modelu OSI, wykorzystywany do diagnostyki i trasowania. Przekazuje informacje o błędach związanych z działaniem sieci IP. Korzystają z niego między innymi programy ping oraz traceroute.
+
+\begin{center}
+\small
+\begin{tabularx}{0.9\textwidth}{|*{4}{C|}}
+\hline
+0--7 & 8--15 & 16--23 & 24--31 \\
+\hline
+Typ & Kod & \multicolumn{2}{c|}{Suma kontrolna} \\
+\hline
+\multicolumn{4}{|c|}{Dane (opcjonalnie)} \\
+\hline
+\end{tabularx}
+
+\textit{Budowa pakietu ICMP}
+\end{center}
+
+Przykładowe typy wiadomości ICMP to: 0 -- Echo Reply (odpowiedź na ping), 3 -- Destination Unreachable, 8 -- Echo Request, 9 -- Router Advertisement, 11 -- Time Exceeded, 17 -- Address Mask Request, 18 -- Address Mask Reply oraz 30 -- Traceroute.
+
+\newpage
+\subsection*{DNS}
+
+Domain Name System wykorzystuje protokół warstwy aplikacji do wymiany danych z serwerami nazw. Komunikaty DNS są zazwyczaj przesyłane w pakietach UDP.
+
+\begin{center}
+\scriptsize
+\begin{tabularx}{\textwidth}{|*{16}{C|}}
+\hline
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\hline
+\multicolumn{16}{|c|}{ID} \\
+\hline
+QR & \multicolumn{4}{c|}{OPCODE} & AA & TC & RD & RA & \multicolumn{3}{c|}{Z} & \multicolumn{4}{c|}{RCODE} \\
+\hline
+\multicolumn{16}{|c|}{QDCOUNT} \\
+\hline
+\multicolumn{16}{|c|}{ANCOUNT} \\
+\hline
+\multicolumn{16}{|c|}{NSCOUNT} \\
+\hline
+\multicolumn{16}{|c|}{ARCOUNT} \\
+\hline
+\end{tabularx}
+
+\textit{Format nagłówka wiadomości DNS}
+\end{center}
+
+ID jest identyfikatorem nadawanym przez program wysyłający zapytanie. Serwer umieszcza go również w odpowiedzi, co umożliwia dopasowanie obu komunikatów. QR rozróżnia zapytanie (0) i odpowiedź (1), a OPCODE określa typ operacji: 0 oznacza QUERY, 1 -- IQUERY, a 2 -- STATUS. AA wskazuje odpowiedź autorytatywną, TC sygnalizuje obcięcie odpowiedzi, która nie zmieściła się w pakiecie UDP, RD oznacza żądanie rekurencji klienta, a RA informuje o obsługiwaniu rekurencji przez serwer. Pole Z jest zarezerwowane.
+
+RCODE określa rezultat odpowiedzi: 0 -- brak błędu, 1 -- nieprawidłowy format zapytania, 2 -- błąd serwera, 3 -- nieistniejąca nazwa, 4 -- nieobsługiwany rodzaj zapytania, 5 -- odmowa wykonania operacji. Pola QDCOUNT, ANCOUNT, NSCOUNT i ARCOUNT podają kolejno liczbę wpisów zapytania, rekordów zasobów w odpowiedzi, rekordów serwerów w sekcji zwierzchności i rekordów zasobów w sekcji dodatkowej.
+
+\subsection*{UDP}
+
+User Datagram Protocol jest bezpołączeniowym protokołem warstwy transportowej modelu OSI. Nie zapewnia potwierdzenia dostarczenia pakietów ani ich kolejności, w zamian umożliwia szybszą transmisję i ogranicza narzut danych. Nagłówek zawiera cztery pola o długości 16 bitów każde.
+
+\begin{center}
+\small
+\begin{tabularx}{0.85\textwidth}{|C|C|}
+\hline
+0--15 & 16--31 \\
+\hline
+Port źródłowy & Port docelowy \\
+\hline
+Długość datagramu & Suma kontrolna \\
+\hline
+\end{tabularx}
+
+\textit{Budowa nagłówka UDP}
+\end{center}
+
+\newpage
+\subsection*{TCP}
+
+Transmission Control Protocol jest połączeniowym i niezawodnym protokołem warstwy transportowej modelu OSI, należącym do stosu TCP/IP. Minimalny nagłówek zajmuje pięć 32-bitowych słów (160 bitów). Może też zawierać opcje o długości będącej wielokrotnością ośmiu bitów.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|C|C|C|C|}
+\hline
+0--3 & 4--9 & 10--15 & 16--31 \\
+\hline
+\multicolumn{2}{|c|}{Port źródłowy} & \multicolumn{2}{c|}{Port docelowy} \\
+\hline
+\multicolumn{4}{|c|}{Numer sekwencji} \\
+\hline
+\multicolumn{4}{|c|}{Numer potwierdzenia (jeśli ustawiono ACK)} \\
+\hline
+Długość nagłówka & Zarezerwowane & Flagi & Szerokość okna \\
+\hline
+\multicolumn{2}{|c|}{Suma kontrolna} & \multicolumn{2}{c|}{Wskaźnik priorytetu (jeśli ustawiono URG)} \\
+\hline
+\multicolumn{4}{|c|}{Opcje} \\
+\hline
+\end{tabularx}
+
+\textit{Budowa nagłówka TCP}
+\end{center}
+
+TCP działa w modelu klient--serwer, a połączeniem steruje zestaw flag. Zapewnia dostarczenie pakietów bez duplikatów i z zachowaniem kolejności. Flagi NS, CWR i ECE są związane z ECN: NS stanowi jednobitową sumę flag ECN, CWR potwierdza odebranie powiadomienia przez nadawcę, a ECE jest ustawiana przez odbiorcę po otrzymaniu pakietu z flagą CE. URG wskazuje ważność pola priorytetu, ACK -- numeru potwierdzenia, PSH wymusza przesłanie pakietu, RST resetuje połączenie, SYN synchronizuje numery sekwencyjne, a FIN oznacza zakończenie przesyłania danych.
+
+\section*{3. Mechanizm nawiązywania połączenia}
+
+Połączenie TCP jest ustanawiane za pomocą procedury three-way handshake:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item Klient wysyła segment SYN z początkowym numerem sekwencyjnym \(A\).
+    \item Serwer odsyła SYN z własnym numerem sekwencyjnym \(B\), a zarazem potwierdza segment klienta, wysyłając ACK o numerze \(A+1\).
+    \item Klient potwierdza odebranie SYN od serwera przez wysłanie ACK o numerze \(B+1\).
+\end{enumerate}
+
+\end{document}

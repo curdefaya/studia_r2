@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\noindent
+\begin{tabularx}{\textwidth}{|p{0.13\textwidth}|X|p{0.30\textwidth}|}
+\hline
+\textit{Grupa lab.} & \textit{02.12.2026} & \textit{} \\[0.7cm]
+\hline
+\multicolumn{3}{|l|}{\textit{10. Bluetooth}} \\[0.5cm]
+\hline
+\multicolumn{2}{|l|}{\textit{Filip Będkowski, Danylo Drygo}} & \textit{} \\[0.7cm]
+\hline
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\section*{Wstęp teoretyczny}
+
+\subsection*{Charakterystyka Bluetooth}
+
+Bluetooth jest standardem bezprzewodowej komunikacji krótkiego zasięgu,
+umożliwiającym wymianę danych między urządzeniami elektronicznymi.
+Wykorzystuje pasmo ISM o częstotliwości 2{,}4~GHz. Oprócz transmisji radiowej
+standard określa protokoły komunikacyjne, które pozwalają urządzeniom
+odnaleźć się, rozpoznać dostępne usługi i nawiązać współpracę.
+
+\subsection*{Klasy urządzeń i zasięg}
+
+Moc nadajnika, a w konsekwencji możliwy zasięg połączenia, zależą od klasy
+urządzenia. Podane wartości zasięgu są orientacyjne — rzeczywisty zasięg
+zależy również od warunków transmisji.
+
+\begin{center}
+\begin{tabularx}{0.85\textwidth}{|c|c|X|}
+\hline
+Klasa & Moc nadajnika & Zasięg orientacyjny \\
+\hline
+1 & 100~mW & do 100~m \\
+2 & 2{,}5~mW & do 10~m \\
+3 & 1~mW & do 1~m \\
+\hline
+\end{tabularx}
+\end{center}
+
+\subsection*{Rozwój standardu i przepustowość}
+
+Kolejne wersje standardu wprowadzały zmiany w szybkości transmisji,
+zasięgu oraz poborze energii. Wartości przepustowości w tabeli są
+teoretyczne i zależą od wersji oraz trybu pracy urządzenia.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|}
+\hline
+Wersja & Najważniejsze parametry podane w instrukcji \\
+\hline
+1.0 / 1.1 & Przepustowość do 100--124~kb/s. \\
+\hline
+1.2 & Przepustowość do 721~kb/s i lepsza odporność na zakłócenia. \\
+\hline
+2.0 + EDR & Przepustowość do 3~Mb/s. \\
+\hline
+3.0 + HS & Przepustowość do 24~Mb/s przy wykorzystaniu łącza pomocniczego
+Wi-Fi do transferu dużych plików. \\
+\hline
+4.0--4.2 (LE) & Nacisk na niski pobór energii; teoretyczna przepustowość
+do 1~Mb/s. \\
+\hline
+5.0 i nowsze (LE) & Teoretyczna przepustowość do 2~Mb/s; możliwy jest
+wybór większego zasięgu kosztem szybkości transmisji. \\
+\hline
+\end{tabularx}
+\end{center}
+
+\subsection*{Architektura sieci}
+
+Podstawową jednostką sieci Bluetooth jest pikosieć (\textit{piconet}).
+Jedno urządzenie pełni w niej rolę nadrzędną (\textit{master}), a pozostałe
+podrzędną (\textit{slave}). Pikosieć może obejmować do siedmiu aktywnych
+urządzeń podrzędnych. Urządzenie nadrzędne kontroluje synchronizację oraz
+przydział szczelin czasowych, w których odbywa się transmisja. Bezpośrednia
+wymiana danych zachodzi między urządzeniem nadrzędnym a podrzędnym. Połączone
+pikosieci tworzą \textit{scatternet}.
+
+\subsection*{Warstwy protokołów}
+
+Komunikacja Bluetooth jest zorganizowana w warstwy, z których każda
+odpowiada za określony zakres działania:
+\begin{itemize}
+    \item \textbf{Warstwa radiowa} określa transmisję sygnału i stosowaną
+    modulację.
+    \item \textbf{Baseband} organizuje transmisję w szczelinach czasowych
+    i ramkach oraz obsługuje podstawowe połączenie między urządzeniami.
+    \item \textbf{Link Manager} ustanawia łącza logiczne i zarządza między
+    innymi energią oraz jakością usługi. \textbf{L2CAP} obsługuje parametry
+    transmisji i przekazuje dane do wyższych warstw.
+    \item \textbf{Protokoły wyższych warstw} zapewniają funkcje wykorzystywane
+    przez aplikacje, takie jak emulacja portu szeregowego czy wyszukiwanie
+    dostępnych usług.
+\end{itemize}
+
+\subsection*{Profile Bluetooth}
+
+Profile określają, jak urządzenia współpracują w ramach konkretnych
+zastosowań, i pozwalają zachować zgodność działania sprzętu różnych
+producentów. Przykładowo A2DP służy do przesyłania dźwięku stereo,
+HID do obsługi klawiatur i myszy, a SPP do emulacji portu szeregowego.
+
+\subsection*{Ramka Bluetooth}
+
+W klasycznym trybie BR/EDR ramka składa się z kodu dostępu, nagłówka
+i pola danych. Kod dostępu ma 68 lub 72 bity; służy do synchronizacji
+i identyfikacji połączenia. Zawiera preambułę, słowo synchronizacyjne
+(\textit{Sync Word}) oraz zakończenie (\textit{Trailer}). Gdy po kodzie
+występuje nagłówek, kod dostępu ma zazwyczaj 72 bity.
+
+Nagłówek ma 54 bity. Jego podstawowa, 18-bitowa postać jest powtarzana
+trzykrotnie, co zwiększa odporność na błędy. Zawiera następujące pola:
+\begin{itemize}
+    \item \textbf{Addr (3 bity)} -- adres aktywnego urządzenia podrzędnego
+    w pikosieci;
+    \item \textbf{Type (4 bity)} -- określa typ pakietu i związany z nim
+    sposób transmisji;
+    \item \textbf{Flow (1 bit)} -- służy do sterowania przepływem danych;
+    \item \textbf{ACK (1 bit)} -- potwierdza odbiór poprzedniego pakietu;
+    \item \textbf{SEQN (1 bit)} -- pomaga rozpoznać kolejność pakietów
+    i wykryć retransmisję;
+    \item \textbf{HEC (8 bitów)} -- umożliwia wykrywanie błędów nagłówka.
+\end{itemize}
+
+Pole danych (\textit{Payload}) ma zmienną długość od 0 do 2744 bitów
+i przenosi dane użytkownika lub informacje sygnalizacyjne. Jego obecność
+i rozmiar zależą od typu pakietu.
+
+\subsection*{Przebieg i synchronizacja transmisji}
+
+W pikosieci transmisja jest zorganizowana w szczelinach czasowych
+(\textit{TDM}). Urządzenie nadrzędne kontroluje zegar i przydziela szczeliny,
+w których może komunikować się z nim urządzenie podrzędne. Dzięki temu
+urządzenia synchronizują nadawanie i odbiór; bezpośrednia komunikacja
+między urządzeniami podrzędnymi nie zachodzi.
+
+Moduł Bluetooth korzysta z 28-bitowego zegara, który wyznacza synchronizację
+i bierze udział w wyborze częstotliwości transmisji. Zegar pracuje z
+częstotliwością 3{,}2~kHz, a zmiana kanału radiowego następuje 1600 razy
+na sekundę. Urządzenia uzgadniają synchronizację na podstawie różnicy
+wskazań swoich zegarów. Częste przeskoki między częstotliwościami w paśmie
+2{,}4~GHz są elementem sposobu transmisji Bluetooth i ograniczają wpływ
+zakłóceń występujących na pojedynczym kanale.
+
+\subsection*{Znaczenie warunków transmisji}
+
+Zasięg i przepustowość połączenia zależą nie tylko od klasy urządzeń, lecz
+także od odległości, przeszkód oraz zakłóceń w paśmie 2{,}4~GHz. Przeszkody
+pasywne, takie jak ściany lub drzwi, mogą osłabiać sygnał, a urządzenia
+aktywnie transmitujące w tym paśmie mogą zakłócać komunikację.
+W ćwiczeniu porównuje się czasy przesyłania pliku w różnych odległościach
+i warunkach. Na podstawie rozmiaru pliku oraz czasu transmisji wyznacza
+się przepustowość, a uzyskane wyniki pozwalają ocenić wpływ otoczenia
+na połączenie Bluetooth.
+
+\end{document}

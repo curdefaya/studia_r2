@@ -1,0 +1,307 @@
+% !TeX program = pdflatex
+% !TeX root = ./sprawko.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[hypcap=false]{caption}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+
+\pgfplotsset{compat=1.17}
+\hypersetup{hidelinks}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|X|>{\raggedright\arraybackslash}p{0.25\textwidth}|}
+\hline
+\textit{Grupa 6} &
+\textit{02.12.2026} &
+\textit{}\par - \\
+\hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
+\textit{10. Bluetooth}\par\vspace{0.2em}} \\
+\hline
+\multicolumn{2}{|p{0.69\textwidth}|}{%
+\textit{}\par\vspace{0.2em}Filip Będkowski, Danylo Drygo} &
+\textit{}\\
+\hline
+\end{tabularx}
+\par\smallskip
+
+\begin{center}
+  {\Large\bfseries Sprawozdanie 10. Bluetooth }\\[0.25em]
+\end{center}
+
+\begin{center}
+{\large\bfseries Część praktyczna}
+\end{center}
+\addcontentsline{toc}{section}{Część praktyczna}
+
+\section{Opis wykonanego ćwiczenia}
+\subsection{Cel ćwiczenia}
+Zmierzyliśmy czas przesyłania tego samego pliku między dwoma urządzeniami
+Bluetooth przy zmieniającej się odległości oraz w trzech warunkach: bez
+dodatkowej przeszkody, z przeszkodą pasywną i przy aktywnym ruchu radiowym.
+Na podstawie czasu transferu wyznaczyliśmy przepustowość, porównaliśmy serie
+i oceniliśmy wpływ warunków otoczenia.
+ze wstępną próbą 0.75MB na odległości 1m, zajęło to 16,62s co daje przepustowość 0,046 MB/s (wcześniej próbowaliśmy z większym plikiem ale zajmowało to zdecydowanie za długo).
+\subsection{Sprzęt, oprogramowanie i warunki}
+\begin{itemize}
+  \item Urządzenie 1: telefon z Bluetooth 5.2.
+  \item Urządzenie 2: laptop z Bluetooth 5.3.
+  \item Przesyłaliśmy plik o rozmiarze około 0{,}75~MB  --- 16,62s na odległości 1m.
+  \item Czasy zanotowaliśmy ręcznie mierząc stoperem w telefonie.
+\end{itemize}
+
+\begin{itemize}
+    \item Bez zakłóceń: brak zakłóceń
+    \item Statyczne zakłócenie: otwarte drzwi 5 metrów od laptopa
+    \item Aktywne zakłócenie: WiFi na laptopie, Spotify+pobieranie muzyki, połączenie i słuchanie muzyki na słuchawkach bezprzewodowych
+\end{itemize}
+
+\subsection{Schemat ćwiczenia}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=stealth]
+  \node[draw, rounded corners, align=center, minimum width=2.7cm, minimum height=1.1cm] (phone) at (0,0) {Urządzenie 1\\laptop\\pozycja stała};
+  \node[draw, rounded corners, align=center, minimum width=2.7cm, minimum height=1.1cm] (laptop) at (9,0) {Urządzenie 2\\telefon\\zmieniana odległość};
+  \draw[<->, thick] (phone.east) -- node[above=0.25cm] {$d=4,8,\ldots,40$ m} (laptop.west);
+  \node[draw, fill=white, align=center, text width=2.3cm] at (2.1,1.5) {przeszkoda pasywna\\(seria b)};
+  \draw[thick] (2.5,0.65) -- (2.5,-0.65);
+  \node[draw, fill=white, align=center, text width=2.8cm] at (6.2,-1.35) {aktywne źródło\\ słuchawki \\(seria c)};
+  \draw[->, thick] (6.2,-0.8) -- (6.2,-0.18);
+\end{tikzpicture}
+\caption{Układ pomiarowy.}
+\end{figure}
+
+\subsection{Przebieg pomiarów}
+Laptop pozostawał w stałym miejscu, a telefon ustawialiśmy kolejno w punktach
+pomiarowych. Odległości w serii bez przeszkody i w serii aktywnej wynosiły
+4--40~m, co 4~m; w serii pasywnej (ze względu na drzwi) od 8~m do 40~m.
+W każdym punkcie zapisaliśmy dwie próby przesłania pliku. Przy przeszkodzie
+pasywnej i aktywnej mierzyliśmy transmisję za przeszkodą lub w obecności
+aktywnego ruchu radiowego.
+
+\subsection{Metoda opracowania wyników}
+W większości punktów zapisano dwa czasy. Średnią arytmetyczną wyznaczyliśmy
+według wzoru
+\[
+  t_{\text{śr}}=\frac{t_1+t_2}{2}.
+\]
+Przepustowość obliczyliśmy z zależności
+\[
+  v=\frac{S}{t_{\text{śr}}},
+\]
+przyjmując dla pliku 0{,}75~MB rozmiar 6~Mbit (1~MB = 10\textsuperscript{6} Wyniki podajemy
+w Mb/s, wykorzystując zapisane czasy bez odrzucania pomiarów.
+
+\Needspace{24\baselineskip}
+\subsection{Wyniki pomiarów}
+\subsubsection{Seria bez przeszkody}
+\Needspace{22\baselineskip}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Odległość [m] & Pomiar 1 [s] & Pomiar 2 [s] & Średnia [s] & Przepustowość [Mb/s]\\
+\midrule
+4  & 15,60 & 15,35 & 15,48 & 0,388\\
+8  & 28,80 & 20,90 & 24,85 & 0,241\\
+12 & 22,90 & 33,00 & 27,95 & 0,215\\
+16 & 27,10 & 29,30 & 28,20 & 0,213\\
+20 & 28,80 & 25,70 & 27,25 & 0,220\\
+24 & 26,20 & 30,50 & 28,35 & 0,212\\
+28 & 29,20 & 29,00 & 29,10 & 0,206\\
+32 & 39,20 & 71,70 & 55,45 & 0,108\\
+36 & 29,50 & 36,00 & 32,75 & 0,183\\
+40 & 30,40 & 28,00 & 29,20 & 0,205\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Seria z przeszkodą pasywną}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Odległość [m] & Pomiar 1 [s] & Pomiar 2 [s] & Średnia [s] & Przepustowość [Mb/s]\\
+\midrule
+8  & 20,10 & 16,68 & 18,39 & 0,326\\
+12 & 26,40 & 25,80 & 26,10 & 0,230\\
+16 & 31,30 & 38,90 & 35,10 & 0,171\\
+20 & 32,80 & 52,20 & 42,50 & 0,141\\
+24 & 53,40 & 48,50 & 50,95 & 0,118\\
+28 & 46,00 & 66,90 & 56,45 & 0,106\\
+32 & 61,00 & 47,40 & 54,20 & 0,111\\
+36 & błąd & błąd & -- & --\\
+40 & 58,00 & 97,20 & 77,60 & 0,077\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{27\baselineskip}
+\subsubsection{Seria z zakłóceniem aktywnym}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Odległość [m] & Pomiar 1 [s] & Pomiar 2 [s] & Średnia [s] & Przepustowość [Mb/s]\\
+\midrule
+4  & 31,00 & 33,30 & 32,15 & 0,187\\
+8  & 44,70 & 47,20 & 45,95 & 0,131\\
+12 & 60,20 & 52,50 & 56,35 & 0,106\\
+16 & 50,70 & 58,70 & 54,70 & 0,110\\
+20 & 65,00 & 51,90 & 58,45 & 0,103\\
+24 & 58,30 & 68,00 & 63,15 & 0,095\\
+28 & 58,10 & 58,40 & 58,25 & 0,103\\
+32 & 54,50 & 52,40 & 53,45 & 0,112\\
+36 & 80,00 & 65,00 & 72,50 & 0,083\\
+40 & 68,00 & 59,70 & 63,85 & 0,094\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Porównanie przepustowości}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,
+  height=7cm,
+  xlabel={Odległość [m]},
+  ylabel={Przepustowość [Mb/s]},
+  xmin=4, xmax=40,
+  ymin=0, ymax=0.45,
+  xtick={4,8,12,16,20,24,28,32,36,40},
+  grid=both,
+  legend style={at={(0.5,-0.23)},anchor=north,legend columns=3},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot+[mark=*, thick] coordinates {
+  (4,0.388) (8,0.241) (12,0.215) (16,0.213) (20,0.220)
+  (24,0.212) (28,0.206) (32,0.108) (36,0.183) (40,0.205)
+};
+\addlegendentry{Bez przeszkody}
+\addplot+[mark=square*, thick] coordinates {
+  (8,0.326) (12,0.230) (16,0.171) (20,0.141)
+  (24,0.118) (28,0.106) (32,0.111)
+};
+\addlegendentry{Przeszkoda pasywna}
+\addplot+[mark=square*, thick, forget plot] coordinates {(40,0.077)};
+\addplot+[mark=triangle*, thick] coordinates {
+  (4,0.187) (8,0.131) (12,0.106) (16,0.110) (20,0.103)
+  (24,0.095) (28,0.103) (32,0.112) (36,0.083)
+};
+\addlegendentry{Zakłócenie aktywne}
+\addplot+[mark=triangle*, thick, forget plot] coordinates {(40,0.094)};
+\end{axis}
+\end{tikzpicture}
+\caption{Przepustowość obliczona ze średnich czasów.}
+\end{figure}
+
+\section{Opracowanie wyników}
+Wśród punktów trzech porównywanych serii najwyższy wynik uzyskaliśmy przy
+4~m bez przeszkody: 0{,}388~Mb/s. Osobny, wstępny pomiar 0{,}75~MB przy 1~m
+trwał 13{,}62~s, co odpowiada około 0{,}441~Mb/s; zapisano go jako pojedynczą
+próbę, dlatego nie włączamy go do porównania serii. W serii aktywnej
+przepustowość wynosiła 0{,}083--0{,}187~Mb/s, a w pasywnej zmniejszyła się
+z 0{,}326~Mb/s przy 8~m do 0{,}077~Mb/s przy 40~m.
+
+W celu porównania całych serii obliczyliśmy średnią z przepustowości
+wyznaczonych w poszczególnych punktach. Jest to średnia punktowa, a nie przepustowość łączna całej sesji.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Podsumowanie przepustowości w zarejestrowanych punktach.}
+\begin{tabular}{lrrr}
+\toprule
+Warunki pomiaru & Liczba punktów & Średnia [Mb/s] & Zakres [Mb/s]\\
+\midrule
+Bez przeszkody & 10 & 0,219 & 0,108--0,388\\
+Przeszkoda pasywna & 8 & 0,160 & 0,077--0,326\\
+Zakłócenie aktywne & 10 & 0,112 & 0,083--0,187\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Porównanie punktów, w których zapisano wszystkie serie, wskazuje na wpływ
+warunków radiowych: np. przy 8~m wynik bez przeszkody to 0{,}241~Mb/s,
+a z aktywnym zakłóceniem 0{,}131~Mb/s. Nie wszystkie wyniki zmieniają się
+jednak monotonicznie wraz z odległością. Na pomiary wpływały rozrzut czasów,
+możliwe retransmisje, zmienne obciążenie urządzeń i niekontrolowane
+zakłócenia. Różnice między dwoma próbami przekroczyły zalecane 30\% w serii
+bez przeszkody przy 8, 12 i 32~m oraz w serii pasywnej przy 20, 28 i 40~m.
+
+Zestawienie średnich punktowych wskazuje na różnice między seriami:
+0{,}219~Mb/s bez przeszkody, 0{,}160~Mb/s z przeszkodą pasywną i
+0{,}112~Mb/s przy zakłóceniu aktywnym. Może to wskazywać na pogorszenie
+transferu w trudniejszych warunkach, ale nie dowodzi przyczynowości.
+Zbyt dużo czynników wpływa na transfer aby było można ustaliś które konkretnie wpłynęły na nasze pomiary (zbyt mało prób).
+
+\section{Wnioski}
+\begin{enumerate}
+  \item Potwierdziliśmy, że czas przesyłania pliku zależy od warunków
+        transmisji, a w obecności przeszkody pasywnej lub aktywnego ruchu
+        radiowego był zazwyczaj dłuższy niż w serii bez przeszkody.
+  \item Najlepszy zapisany wynik wyniósł około 0{,}388~Mb/s przy 4~m bez
+        przeszkody; najmniejszy poprawnie obliczony wynik to około
+        0{,}077~Mb/s przy 40~m z przeszkodą pasywną.
+  \item Aby uzyskać bardziej miarodajne porównanie, musielibyśmy powtórzyć pomiary w kontrolowanych warunkach, wykonać trzecią próbę w punktach
+        o dużym rozrzucie, zapisać dokładne modele urządzeń i profil oraz
+        osobno zbadać maksymalny zasięg.
+\end{enumerate}
+
+\clearpage
+\section*{Załączniki:}
+\subsection*{Materiały i scenariusz ćwiczenia}
+
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135933_894_35.jpg}}
+\end{center}
+
+\clearpage
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135934_954_42.jpg}}
+\end{center}
+
+\clearpage
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135935_190_22.jpg}}
+\end{center}
+
+\clearpage
+\subsection*{Oryginalne, podpisane notatki z pomiarów}
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135934_368_63.jpg}}
+\end{center}
+
+\clearpage
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135934_674_46.jpg}}
+\end{center}
+
+\clearpage
+\begin{center}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{\detokenize{zdj/TapScanner 04-12-2026-13꞉58_20261204_135932_855_7.jpg}}
+\end{center}
+\end{document}
