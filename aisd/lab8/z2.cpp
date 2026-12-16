@@ -42,8 +42,8 @@ void removeEdge(vector<vector<int>>& graph, int u, int v) {
 void printGraph(const vector<vector<int>>& graph) {
     for (int i = 0; i < graph.size(); ++i) {
         cout << i << ":";
-        for (int neighbor : graph[i]) {
-            cout << " " << neighbor;
+        for (int n : graph[i]) {
+            cout << " " << n;
         }
         cout << "\n";
     }
@@ -90,7 +90,7 @@ void printMaciez(const vector<vector<int>>& matrix) {
     }
 }
 
-void bfsConnected(vector<vector<int>>& adj, int src, vector<bool>& visited, vector<int>& res) {
+void bfs(vector<vector<int>>& adj, int src, vector<bool>& visited, vector<int>& res) {
     queue<int> q;
     visited[src] = true;
     q.push(src);
@@ -100,8 +100,6 @@ void bfsConnected(vector<vector<int>>& adj, int src, vector<bool>& visited, vect
         q.pop();
         res.push_back(curr);
 
-        // visit all the unvisited
-        // neighbours of current node
         for (int x : adj[curr]) {
             if (!visited[x]) {
                 visited[x] = true;
@@ -141,6 +139,8 @@ int main() {
 
     cout << "sprawdzanie usuniecia 1-3" 
          << (hasEdgeMaciez(adjMatrix, 1, 3) ? "TAK" : "NIE") << "\n";
+
+    vector <int> res = bfs(adjList, );
 
     return 0;
 }
