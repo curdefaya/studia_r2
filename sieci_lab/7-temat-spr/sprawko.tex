@@ -1,0 +1,443 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\geometry{margin=2.3cm}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={Analiza ruchu sieciowego w programie Wireshark},
+    pdfauthor={Filip Będkowski, Danylo Drygo}
+}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\pakiet}[1]{\texttt{#1}}
+
+\hypersetup{pageanchor=false}
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{0.6cm}
+    {\renewcommand{\arraystretch}{1.45}
+    \begin{tabularx}{0.96\textwidth}{
+        |>{\raggedright\arraybackslash}p{0.17\linewidth}
+        |>{\raggedright\arraybackslash}p{0.37\linewidth}
+        |X|}
+        \hline
+        Grupa 6 & 09.12.2026 & 15.12.2026\\
+        \hline
+        \multicolumn{3}{|l|}{07. Wireshark} \\
+        \hline
+        \multicolumn{2}{|l|}{Filip Będkowski, Danylo Drygo} & \\
+        \hline
+    \end{tabularx}}
+    \par\vspace{2.2cm}
+    {\LARGE\bfseries Sprawozdanie 7. Wireshark\par}
+    \vfill
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+
+\section{Cel i zakres ćwiczenia}
+
+Celem ćwiczenia było przechwycenie i analiza ruchu sieciowego z użyciem
+programu Wireshark. Obserwowaliśmy wymianę pakietów związaną z
+rozwiązywaniem nazw DNS, połączeniem HTTP, testem łączności ICMP oraz
+komunikacją z serwerem FTP. Ocenialiśmy, jakie informacje można odczytać
+z nagłówków poszczególnych warstw i jak filtry Wiresharka pomagają
+powiązać pakiety z działaniem usług.
+
+\section{Część praktyczna}
+
+\subsection{Sprzęt i oprogramowanie}
+
+Do wykonania ćwiczenia wykorzystaliśmy komputer PC z systemem Windows,
+program Wireshark oraz klienta WinSCP do połączenia FTP. Analizowaliśmy
+wyniki pomiarów i szczegóły ramek zarejestrowanych podczas ćwiczenia.
+
+\subsection{Przebieg i schemat ćwiczenia}
+
+Uruchomiliśmy przechwytywanie na interfejsie używanym do połączenia z siecią,
+pozostawiając filtr przechwytywania pusty. Następnie wygenerowaliśmy ruch
+opisany w scenariuszu: otworzyliśmy stronę WWW przez HTTP, wykonaliśmy testy
+ping oraz nawiązaliśmy połączenie z serwerem FTP. Do analizy stosowaliśmy
+filtry wyświetlania, m.in. \pakiet{dns}, \pakiet{http}, \pakiet{icmp},
+\pakiet{ftp} i \pakiet{ftp-data}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.88\textwidth}{\centering
+        Komputer z Wiresharkiem
+        $\longleftrightarrow$
+        sieć lokalna i serwer DNS
+        $\longleftrightarrow$
+        serwery WWW, ICMP i FTP}}
+    \caption{Uproszczony schemat komunikacji analizowanej podczas ćwiczenia.}
+\end{figure}
+
+\subsection{Zaobserwowane środowisko}
+
+W zrzutach dotyczących strony WWW host lokalny ma adres
+\pakiet{192.168.102.48}, a zapytania DNS są kierowane do
+\pakiet{192.168.102.1}. Dla domeny \pakiet{lo3msz.czest.pl} zarejestrowaliśmy
+odpowiedź DNS wskazującą adres \pakiet{212.87.255.147}; zrzut HTTP
+pokazuje odpowiedź \pakiet{HTTP/1.1 200 OK} z tego adresu.
+
+\section{Opracowanie wyników}
+
+\subsection{Scenariusz 1: DNS, HTTP, ICMP i FTP}
+
+\subsubsection{Rozwiązywanie nazwy i komunikacja HTTP}
+
+W przechwyconym ruchu widoczne są zapytania DNS o rekordy HTTPS i A dla
+\url{lo3msz.czest.pl}. Odpowiedź na zapytanie A zawiera adres
+\pakiet{212.87.255.147}. Dla zapytania A w ramce 1426 odpowiedź z ramki
+1427 ma identyfikator DNS \pakiet{0xc093}, kod odpowiedzi 0, jeden wpis
+w pytaniu i jeden rekord A w odpowiedzi. Pakiety przenoszone są przez UDP
+między portem klienta 52969 a portem 53 serwera DNS. Nagłówek IPv4
+odpowiedzi ma długość 20~B, całkowitą długość datagramu 77~B i TTL 128;
+rekord A ma TTL 2624~s.
+
+W pomiarach zaobserwowaliśmy pełny three-way handshake z serwerem
+\pakiet{212.87.255.147} w ramkach 35, 42 i 43.
+Żądanie \pakiet{GET /lo3\_v6a/ HTTP/1.1} oraz odpowiedź
+\pakiet{HTTP/1.1 200 OK} zaobserwowaliśmy w tej samej sesji pomiarowej,
+ale w innym połączeniu TCP (port źródłowy klienta 50540). W przechwyceniu
+brakuje wcześniejszego handshake’u tego konkretnego strumienia, dlatego
+nie łączymy go z handshake’em z portu 52061.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/dns_dane.png}
+    \caption{Zapytania DNS i odpowiedzi dla domeny \pakiet{lo3msz.czest.pl}.}
+    \label{fig:dns-www}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/dns_lo3sz.png}
+    \caption{Szczegóły zapytania DNS A dla \pakiet{lo3msz.czest.pl}
+    w widoku pakietu Wireshark.}
+    \label{fig:dns-www-details}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/http_lo3.png}
+    \caption{Odpowiedź HTTP serwera \pakiet{212.87.255.147}; widoczny kod
+    \pakiet{200 OK}.}
+    \label{fig:http}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nagłówki DNS, UDP i IPv4 dla zapytania o stronę WWW
+    (ramki zarejestrowane podczas pomiaru).}
+    \small
+    \begin{tabularx}{\textwidth}{l X X}
+        \toprule
+        Etap & Nagłówek UDP/IPv4 & Nagłówek i treść DNS \\
+        \midrule
+        Zapytanie A, ramka 1426 &
+        \pakiet{192.168.102.48:52969 -> 192.168.102.1:53};
+        UDP 41~B; IPv4 61~B, TTL 128, ID \pakiet{0xf98e} &
+        ID \pakiet{0xc093}; standardowe zapytanie, RD=1;
+        QDCOUNT=1; \pakiet{lo3msz.czest.pl}, typ A, klasa IN \\
+        Odpowiedź A, ramka 1427 &
+        \pakiet{192.168.102.1:53 -> 192.168.102.48:52969};
+        UDP 57~B; IPv4 77~B, TTL 128, ID \pakiet{0x5799} &
+        ID \pakiet{0xc093}; QR=1, RD=1, RA=1, RCODE=0;
+        QDCOUNT=1, ANCOUNT=1, NSCOUNT=0, ARCOUNT=0;
+        A \pakiet{212.87.255.147}, TTL 2624~s \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{TCP/IP dla handshake’u z serwerem WWW oraz żądania i odpowiedzi
+    HTTP.}
+    \small
+    \begin{tabularx}{\textwidth}{c l X}
+        \toprule
+        Ramka & Etap i porty & Najważniejsze pola TCP/IP \\
+        \midrule
+        35 & SYN, 52061 -> 80 &
+        IPv4: 192.168.102.48 -> 212.87.255.147, TTL 128, długość 52~B;
+        TCP: SYN, seq=3473555582, win=65535 \\
+        42 & SYN/ACK, 80 -> 52061 &
+        IPv4: 212.87.255.147 -> 192.168.102.48, TTL 50, długość 52~B;
+        TCP: SYN, ACK, seq=4235565879, ack=3473555583, win=29200 \\
+        43 & ACK, 52061 -> 80 &
+        IPv4: 192.168.102.48 -> 212.87.255.147, TTL 128, długość 40~B;
+        TCP: ACK, seq=3473555583, ack=4235565880, win=255 \\
+        37 & GET, 50540 -> 80 &
+        IPv4: długość 792~B, TTL 128; TCP: PSH, ACK,
+        seq=2528122826, ack=3799732615; żądanie
+        \pakiet{GET /lo3\_v6a/ HTTP/1.1}, Host:
+        \pakiet{lo3msz.czest.pl} \\
+        503 & Odpowiedź, 80 -> 50540 &
+        IPv4: długość 1452~B, TTL 50; TCP: ACK,
+        seq=3799732615, ack=2528123578; początek odpowiedzi
+        \pakiet{HTTP/1.1 200 OK} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/twh.png}
+    \caption{Widok komunikacji TCP w Wiresharku: flagi, porty oraz
+    przykładowe zestawienie i zamknięcie połączeń.}
+    \label{fig:tcp-wireshark}
+\end{figure}
+
+\subsubsection{Testy ICMP}
+
+Materiały zawierają pakiety Echo Request i Echo Reply dla hosta
+\pakiet{217.74.72.58}. Zarejestrowaliśmy cztery
+żądania i cztery odpowiedzi; wszystkie żądania otrzymały odpowiedź.
+Przykładowa para z ramek 1800--1801 dotarła w około 1{,}575~ms.
+Równoległy test konsolowy pokazuje również odpowiedzi na ping
+\pakiet{lo3msz.czest.pl} (adres \pakiet{212.87.255.147}).
+
+\begin{table}[H]
+    \centering
+    \caption{Pola IPv4 i ICMP dla przykładowej pary Echo Request/Reply.}
+    \small
+    \begin{tabularx}{\textwidth}{c X X}
+        \toprule
+        Ramka & Echo Request (1800) & Echo Reply (1801) \\
+        \midrule
+        IPv4 & 192.168.102.48 -> 217.74.72.58; długość 60~B;
+        TTL 128; ID \pakiet{0xffbe} &
+        217.74.72.58 -> 192.168.102.48; długość 60~B;
+        TTL 57; ID \pakiet{0x5281} \\
+        ICMP & typ 8, kod 0; suma kontrolna \pakiet{0x4d52};
+        ID=1, sekwencja=9 &
+        typ 0, kod 0; suma kontrolna \pakiet{0x5552};
+        ID=1, sekwencja=9 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/icmp_interia.png}
+    \caption{Przykładowe pakiety ICMP Echo Request i Echo Reply dla
+    \pakiet{217.74.72.58}.}
+    \label{fig:icmp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/ping_lo3msz.png}
+    \caption{Wynik testu ping domeny \pakiet{lo3msz.czest.pl}:
+    otrzymaliśmy cztery odpowiedzi bez strat (zrobione w celu sprawdzenia adresu IP).}
+    \label{fig:ping-console}
+\end{figure}
+
+\subsubsection{Rozwiązywanie nazwy i sesja FTP}
+
+W przechwyceniu dotyczącym \pakiet{ftp.freebsd.org} odpowiedź DNS zawiera
+rekord CNAME \pakiet{ftp.geo.freebsd.org} oraz dwa rekordy A:
+\pakiet{5.196.63.67} i \pakiet{85.30.190.138}. Zapytanie z ramki 535 wysłaliśmy z
+\url{192.168.102.48:60012} do lokalnego serwera DNS
+\url{192.168.102.1:53}; odpowiedź w ramce 539 wróciła z portu 53.
+Nagłówek odpowiedzi DNS ma ID \pakiet{0x3497}, QR=1, RD=1, RA=1,
+RCODE=0, QDCOUNT=1, ANCOUNT=3, NSCOUNT=0 i ARCOUNT=0. W IPv4 odpowiedzi
+zarejestrowano długość 115~B i TTL 128, a w UDP długość 95~B.
+
+Zrzuty z sesji FTP pokazują logowanie poleceniami \pakiet{USER} i
+\pakiet{PASS}; wykorzystano konto anonimowe, a podane hasło ma postać
+\path{anonymous@example.com}. Dane te są przesyłane jawnie w
+niezaszyfrowanym FTP, co oznacza, że mogą być odczytane przez osobę mającą
+dostęp do przechwyconego ruchu. Przechwyciliśmy też odpowiedź serwera
+\pakiet{230 Login successful}. Polecenia \pakiet{LIST -a} w ramkach 568,
+906 i 942 uruchomiły osobne transfery FTP-DATA w trybie pasywnym. Przykładowo
+po odpowiedzi \pakiet{227} serwer otworzył port 59509; ramka 574 zawiera
+383~B danych listy katalogu, po czym serwer potwierdził zakończenie
+transferu kodem \pakiet{226}. W dalszej części sesji wykonaliśmy również
+polecenie \pakiet{RETR README.TXT}; ramki 1199--1201 przeniosły łącznie
+4259~B,
+a serwer zakończył transfer komunikatem \pakiet{226 Transfer complete}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/ftp_query.png}
+    \caption{Zapytanie DNS o adres serwera \pakiet{ftp.freebsd.org}.}
+    \label{fig:ftp-query}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/ftp_res1.png}
+    \caption{Odpowiedź DNS zawierająca trzy rekordy dla
+    \pakiet{ftp.freebsd.org}.}
+    \label{fig:ftp-dns-response}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/ftp_res2.png}
+    \caption{Widok szczegółów odpowiedzi DNS: typy rekordów, klasy,
+    wartości TTL i adresy zwrócone dla serwera FTP.}
+    \label{fig:ftp-dns-details}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/dane_logowania1.png}
+    \caption{Widoczne w przechwyceniu polecenie logowania
+    \pakiet{USER anonymous}.}
+    \label{fig:ftp-user}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/dane_logowania2.png}
+    \caption{Widoczne w przechwyceniu polecenie \pakiet{PASS} w sesji FTP.}
+    \label{fig:ftp-pass}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Rekordy DNS z odpowiedzi dla \pakiet{ftp.freebsd.org}.}
+    \small
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.24\textwidth}
+        >{\centering\arraybackslash}p{0.11\textwidth}
+        >{\centering\arraybackslash}p{0.09\textwidth}
+        >{\centering\arraybackslash}p{0.09\textwidth}
+        >{\raggedright\arraybackslash}X}
+        \toprule
+        Name & TTL & Class & Type & RDATA \\
+        \midrule
+        \url{ftp.freebsd.org} & 3599~s & IN & CNAME &
+        \url{ftp.geo.freebsd.org} \\
+        \url{ftp.geo.freebsd.org} & 149~s & IN & A &
+        \pakiet{5.196.63.67} \\
+        \url{ftp.geo.freebsd.org} & 149~s & IN & A &
+        \pakiet{85.30.190.138} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Opis konwersacji FTP}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.13\textwidth}
+                  >{\raggedright\arraybackslash}p{0.31\textwidth}
+                  >{\raggedright\arraybackslash}p{0.48\textwidth}}
+    \caption{Wybrane etapy sesji FTP.}\\
+    \toprule
+    Etap & Polecenie lub odpowiedź & Znaczenie \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Etap & Polecenie lub odpowiedź & Znaczenie \\
+    \midrule
+    \endhead
+    Nawiązanie TCP & Ramki 540--542: SYN, SYN/ACK, ACK; klient
+    \pakiet{192.168.102.48:58838}, serwer \pakiet{5.196.63.67:21}. &
+    Zestawienie połączenia sterującego FTP. \\
+    Logowanie & Ramki 545 i 547: \pakiet{USER anonymous} oraz
+    \pakiet{PASS anonymous@example.com}; serwer odsyła 331, a następnie
+    230. & Logowanie anonimowe; polecenia i dane są widoczne w postaci
+    jawnej. \\
+    Lista katalogu & Ramka 568: \pakiet{LIST -a}; ramka 567 zawiera
+    \pakiet{PASV} z portem 59509; ramka 574 przenosi 383~B danych.
+    & Polecenie i zawartość katalogu przesyłane są kanałem FTP-DATA,
+    oddzielnym od połączenia sterującego. \\
+    Zmiana katalogu i ponowna lista & Ramki 898 i 900:
+    \pakiet{CWD pub}, \pakiet{PWD}; ramki 906 i 942: kolejne
+    \pakiet{LIST -a}. & W odpowiedziach widoczne są katalogi \pakiet{/pub}
+    i \pakiet{/pub/FreeBSD}; lista wymaga osobnego połączenia danych. \\
+    Pobranie pliku & Ramka 1193: \pakiet{RETR README.TXT};
+    ramki 1199--1201: 4259~B danych; ramka 1208:
+    \pakiet{226 Transfer complete}. & Przykład transferu pliku przez
+    pasywny kanał danych. \\
+    \bottomrule
+\end{longtable}
+}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dane/ftp_winscp_lista_katalogu.png}
+    \caption{Sesja WinSCP z serwerem FreeBSD: lista katalogu
+    \pakiet{/pub/FreeBSD} i podgląd pobranego pliku \pakiet{README.TXT}.}
+    \label{fig:ftp-winscp}
+\end{figure}
+
+\section{Wnioski}
+
+W przeanalizowanym materiale powiązaliśmy zapytania DNS z połączeniami
+aplikacyjnymi: domeny \pakiet{lo3msz.czest.pl} i
+\pakiet{ftp.freebsd.org} zostały rozwiązane do adresów IPv4, a serwer WWW
+zwrócił kod \pakiet{200 OK}. Cztery żądania ICMP do
+\pakiet{217.74.72.58} otrzymały odpowiedzi; przykładowy czas odpowiedzi
+wyniósł około 1{,}575~ms. W sesji FTP zaobserwowaliśmy handshake TCP,
+logowanie anonimowe, polecenia listowania katalogu i pobranie pliku przez
+osobny kanał FTP-DATA. Przechwycenie pokazało też, że klasyczny FTP nie
+szyfruje treści poleceń.
+
+\appendix
+\newpage
+\section{Notatki}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]
+        {wstep+scenariusz/teoria_02_typy_komunikatow_icmp.jpg}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]
+        {wstep+scenariusz/teoria_03_dns_udp.jpg}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]
+        {wstep+scenariusz/teoria_04_tcp_three_way_handshake.jpg}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]
+        {wstep+scenariusz/scenariusz_01_adnotacje_do_cwiczenia.jpg}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]
+        {wstep+scenariusz/teoria_01_sniffer_ip_icmp.jpg}
+\end{center}
+
+\end{document}
